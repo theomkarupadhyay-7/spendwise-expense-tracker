@@ -11,7 +11,7 @@ function TextRotateTest() {
         justifyContent: "center",
         flexDirection: "column",
         gap: "20px",
-        fontSize: "36px",
+        fontSize: "200px",
         fontWeight: "700",
       }}
     >
@@ -22,7 +22,7 @@ function TextRotateTest() {
           "Smarter spending",
           "Better saving",
           "Financial awareness",
-          "Pinpoint accuracy",
+          "Your Money, in action",
         ]}
         rotationInterval={2500}
         staggerDuration={0.025}
