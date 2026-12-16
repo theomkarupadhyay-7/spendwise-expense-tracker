@@ -1,6 +1,6 @@
 import React from 'react';
 
-function MetricCard({ title, value, subtitle, trend, trendLabel, icon, iconBgClass, iconColorClass }) {
+function MetricCard({ title, value, subtitle, trend, trendLabel, icon, iconBgClass, iconColorClass, actionLabel, onAction }) {
   return (
     <div className="metric-card">
       <div className="metric-header">
@@ -22,7 +22,15 @@ function MetricCard({ title, value, subtitle, trend, trendLabel, icon, iconBgCla
             {trendLabel && <span className="trend-label">{trendLabel}</span>}
           </div>
         ) : (
-          <span className="metric-subtitle">{subtitle}</span>
+          <div className="metric-footer-row">
+            <span className="metric-subtitle">{subtitle}</span>
+            {actionLabel && onAction && (
+              <button type="button" className="metric-action-btn" onClick={onAction}>
+                <span className="material-symbols-outlined">add</span>
+                <span>{actionLabel}</span>
+              </button>
+            )}
+          </div>
         )}
       </div>
     </div>

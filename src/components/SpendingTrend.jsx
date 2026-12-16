@@ -2,18 +2,43 @@ import React from 'react';
 import { monthlyTrendData } from '../data/mockData';
 
 function SpendingTrend({ expenses = [] }) {
-  const augustSpending = expenses.reduce((total, expense) => {
-    const expenseDate = new Date(`${expense.date}T00:00:00`);
-    const isAugust = expenseDate.getMonth() === 7;
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  const currentMonth = now.getMonth();
+  const currentMonthShort = now.toLocaleString('en-US', { month: 'short' });
 
-    return isAugust ? total + Number(expense.amount || 0) : total;
+  const currentMonthSpending = expenses.reduce((total, expense) => {
+    const expenseDate = new Date(`${expense.date}T00:00:00`);
+    const isCurrentMonth =
+      expenseDate.getFullYear() === currentYear &&
+      expenseDate.getMonth() === currentMonth;
+
+    return isCurrentMonth ? total + Number(expense.amount || 0) : total;
   }, 0);
-  const augustHeight = augustSpending > 0
-    ? Math.min((augustSpending / 3240.5) * 85, 100)
+
+  const currentMonthHeight = currentMonthSpending > 0
+    ? Math.min((currentMonthSpending / 3240.5) * 85, 100)
     : 0;
+
+  const historicalMonths = monthlyTrendData.map((item, index) => {
+    const monthsAgo = monthlyTrendData.length - index;
+    const monthDate = new Date(currentYear, currentMonth - monthsAgo, 1);
+
+    return {
+      ...item,
+      month: monthDate.toLocaleString('en-US', { month: 'short' }),
+      isCurrentMonth: false,
+    };
+  });
+
   const chartData = [
-    ...monthlyTrendData,
-    { month: 'Aug', heightPercent: augustHeight, isActive: augustSpending > 0 },
+    ...historicalMonths,
+    {
+      month: currentMonthShort,
+      heightPercent: currentMonthHeight,
+      isActive: currentMonthSpending > 0,
+      isCurrentMonth: true,
+    },
   ];
 
   return (
@@ -36,7 +61,7 @@ function SpendingTrend({ expenses = [] }) {
                 >
                   {item.isActive && (
                     <div className="bar-tooltip">
-                      {item.month} · ₹{item.month === 'Aug' ? augustSpending.toFixed(2) : '3,240.50'}
+                      {item.month} · ₹{item.isCurrentMonth ? currentMonthSpending.toFixed(2) : '3,240.50'}
                     </div>
                   )}
                 </div>

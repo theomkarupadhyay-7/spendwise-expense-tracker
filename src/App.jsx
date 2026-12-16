@@ -6,6 +6,7 @@ import SpendingTrend from './components/SpendingTrend';
 import SpendingByCategory from './components/SpendingByCategory';
 import RecentExpenses from './components/RecentExpenses';
 import AddExpenseModal from './components/AddExpenseModal';
+import AddBalanceModal from './components/AddBalanceModal';
 import ExpensesPage from './components/ExpensesPage';
 import SettingsPage from './components/SettingsPage';
 import InvestmentPage from './components/InvestmentPage';
@@ -24,19 +25,30 @@ function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [searchTerm, setSearchTerm] = useState('');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isBalanceModalOpen, setIsBalanceModalOpen] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [expenses, setExpenses] = useState(() => {
-  const savedExpenses = localStorage.getItem('spendwise-expenses');
+    const savedExpenses = localStorage.getItem('spendwise-expenses');
 
-  return savedExpenses ? JSON.parse(savedExpenses) : [];
-});
+    return savedExpenses ? JSON.parse(savedExpenses) : [];
+  });
+  const [baseBalance, setBaseBalance] = useState(() => {
+    const savedBalance = localStorage.getItem('spendwise-balance');
+    const parsedBalance = savedBalance !== null ? Number(savedBalance) : NaN;
 
-useEffect(() => {
-  localStorage.setItem(
-    'spendwise-expenses',
-    JSON.stringify(expenses)
-  );
-}, [expenses]);
+    return Number.isFinite(parsedBalance) ? parsedBalance : 12450.00;
+  });
+
+  useEffect(() => {
+    localStorage.setItem(
+      'spendwise-expenses',
+      JSON.stringify(expenses)
+    );
+  }, [expenses]);
+
+  useEffect(() => {
+    localStorage.setItem('spendwise-balance', String(baseBalance));
+  }, [baseBalance]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -54,10 +66,30 @@ useEffect(() => {
 
     setIsAddModalOpen(false);
   };
-  const totalSpent = expenses.reduce(
+  const addedExpensesTotal = expenses.reduce(
     (total, expense) => total + Number(expense.amount || 0),
-    3240.50
+    0
   );
+  const totalSpent = 0.00 + addedExpensesTotal;
+  const currentBalance = baseBalance - addedExpensesTotal;
+
+  const handleSaveBalance = ({ mode, amount }) => {
+    if (mode === 'set') {
+      setBaseBalance(amount + addedExpensesTotal);
+    } else {
+      setBaseBalance((previousBalance) => previousBalance + amount);
+    }
+
+    setIsBalanceModalOpen(false);
+  };
+
+  const handleResetAll = () => {
+    setExpenses([]);
+    setBaseBalance(0.00)
+    setSearchTerm('');
+    localStorage.removeItem('spendwise-expenses');
+    localStorage.removeItem('spendwise-balance');
+  };
 
   const transactionCount = expenses.length;
 
@@ -69,8 +101,12 @@ useEffect(() => {
       return { ...metric, value: String(transactionCount) };
     }
     if (metric.id === 'balance') {
-      const newBalance = 12450.00 - (totalSpent - 3240.50);
-      return { ...metric, value: `₹${newBalance.toFixed(2)}` };
+      return {
+        ...metric,
+        value: `₹${currentBalance.toFixed(2)}`,
+        actionLabel: 'Add Balance',
+        onAction: () => setIsBalanceModalOpen(true),
+      };
     }
 
     return metric;
@@ -102,8 +138,9 @@ useEffect(() => {
         {/* Dashboard Main Canvas */}
         {activeTab === 'expenses' ? <ExpensesPage expenses={expenses} onOpenAddModal={() => setIsAddModalOpen(true)} /> : activeTab === 'investments' ? (
           <InvestmentPage
-            balance={12450 - (totalSpent - 3240.5)}
+            balance={currentBalance}
             spending={totalSpent}
+            onOpenBalanceModal={() => setIsBalanceModalOpen(true)}
           />
         ) : activeTab === 'settings' ? (
           <SettingsPage
@@ -117,10 +154,16 @@ useEffect(() => {
               <h1 className="page-title">Overview</h1>
               <p className="page-subtitle">Here's your financial summary for this month.</p>
             </div>
-            <button className="btn-add-expense page-add-expense" onClick={() => setIsAddModalOpen(true)}>
-              <span className="material-symbols-outlined">add</span>
-              <span>Add Expense</span>
-            </button>
+            <div className="page-header-actions">
+              <button className="btn-add-balance" type="button" onClick={() => setIsBalanceModalOpen(true)}>
+                <span className="material-symbols-outlined">account_balance_wallet</span>
+                <span>Add Balance</span>
+              </button>
+              <button className="btn-add-expense page-add-expense" onClick={() => setIsAddModalOpen(true)}>
+                <span className="material-symbols-outlined">add</span>
+                <span>Add Expense</span>
+              </button>
+            </div>
           </div>
 
           {/* Top 3 KPI Metric Cards */}
@@ -136,6 +179,8 @@ useEffect(() => {
                 icon={metric.icon}
                 iconBgClass={metric.iconBgClass}
                 iconColorClass={metric.iconColorClass}
+                actionLabel={metric.actionLabel}
+                onAction={metric.onAction}
               />
             )}
           </div>
@@ -151,6 +196,14 @@ useEffect(() => {
             {/* Right Column: Transaction Feed */}
             <RecentExpenses searchTerm={searchTerm} expenses={expenses} />
           </div>
+
+          {/* Reset All Button */}
+          <div className="dashboard-reset-footer">
+            <button type="button" className="btn-reset-all" onClick={handleResetAll}>
+              <span className="material-symbols-outlined">restart_alt</span>
+              <span>Reset All</span>
+            </button>
+          </div>
         </main>}
       </div>
 
@@ -159,6 +212,14 @@ useEffect(() => {
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         onSaveExpense={handleAddExpense}
+      />
+
+      {/* Add / Update Balance Dialog Modal */}
+      <AddBalanceModal
+        isOpen={isBalanceModalOpen}
+        onClose={() => setIsBalanceModalOpen(false)}
+        currentBalance={currentBalance}
+        onSaveBalance={handleSaveBalance}
       />
     </div>
   );

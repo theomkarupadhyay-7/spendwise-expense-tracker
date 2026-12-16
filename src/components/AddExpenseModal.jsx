@@ -1,10 +1,18 @@
 import React, { useState } from 'react';
 
+const getLocalDateString = () => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
 function AddExpenseModal({ isOpen, onClose, onSaveExpense }) {
   const [amount, setAmount] = useState('');
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('');
-  const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
+  const [date, setDate] = useState(getLocalDateString);
   const [paymentMethod, setPaymentMethod] = useState('credit_card');
 
   if (!isOpen) return null;
@@ -25,7 +33,7 @@ function AddExpenseModal({ isOpen, onClose, onSaveExpense }) {
     setAmount('');
     setDescription('');
     setCategory('');
-    setDate(new Date().toISOString().split('T')[0]);
+    setDate(getLocalDateString());
     setPaymentMethod('credit_card');
 
     onClose();

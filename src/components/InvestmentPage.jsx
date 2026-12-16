@@ -22,7 +22,7 @@ function formatAmount(amount) {
   })}`;
 }
 
-function InvestmentPage({ balance, spending }) {
+function InvestmentPage({ balance, spending, onOpenBalanceModal }) {
   const [selectedOption, setSelectedOption] = useState(null);
 
   return (
@@ -38,11 +38,17 @@ function InvestmentPage({ balance, spending }) {
       <div className="investment-summary-grid">
         <div className="investment-summary-card balance-summary">
           <div className="investment-summary-icon"><span className="material-symbols-outlined">account_balance_wallet</span></div>
-          <div>
+          <div className="investment-summary-copy">
             <span className="investment-summary-label">Total balance</span>
             <strong>{formatAmount(balance)}</strong>
             <span className="investment-summary-note">Available to plan your next move</span>
           </div>
+          {onOpenBalanceModal && (
+            <button type="button" className="metric-action-btn investment-balance-btn" onClick={onOpenBalanceModal}>
+              <span className="material-symbols-outlined">add</span>
+              <span>Add Balance</span>
+            </button>
+          )}
         </div>
         <div className="investment-summary-card spending-summary">
           <div className="investment-summary-icon"><span className="material-symbols-outlined">trending_up</span></div>

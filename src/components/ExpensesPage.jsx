@@ -1,10 +1,5 @@
 import React from 'react';
 
-const monthOptions = [
-  { key: '2026-08', label: 'August 2026' },
-  { key: '2026-07', label: 'July 2026' },
-];
-
 const categoryColors = [
   'var(--color-primary-container)',
   'var(--color-primary-fixed-dim)',
@@ -15,23 +10,39 @@ const categoryColors = [
 
 const getMonthKey = (date) => date.slice(0, 7);
 
+const toMonthKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+
 const formatAmount = (amount) => `₹${amount.toLocaleString('en-IN', {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 })}`;
 
 function ExpensesPage({ expenses = [], onOpenAddModal }) {
+  const now = new Date();
+  const currentMonthDate = new Date(now.getFullYear(), now.getMonth(), 1);
+  const previousMonthDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+
+  const currentMonthKey = toMonthKey(currentMonthDate);
+  const currentMonthLabel = currentMonthDate.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+  const currentMonthName = currentMonthDate.toLocaleString('en-US', { month: 'long' });
+
+  const previousMonthKey = toMonthKey(previousMonthDate);
+  const previousMonthLabel = previousMonthDate.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+  const previousMonthName = previousMonthDate.toLocaleString('en-US', { month: 'long' });
+
   const getMonthExpenses = (monthKey) => expenses.filter((expense) => (
     getMonthKey(expense.date || '') === monthKey
   ));
 
-  const augustExpenses = getMonthExpenses('2026-08');
-  const augustTotal = augustExpenses.reduce(
+  const currentMonthExpenses = getMonthExpenses(currentMonthKey);
+  const previousMonthExpenses = getMonthExpenses(previousMonthKey);
+
+  const currentMonthTotal = currentMonthExpenses.reduce(
     (total, expense) => total + Number(expense.amount || 0),
     0,
   );
 
-  const categoryTotals = augustExpenses.reduce((totals, expense) => {
+  const categoryTotals = currentMonthExpenses.reduce((totals, expense) => {
     const category = expense.category || 'other';
     totals[category] = (totals[category] || 0) + Number(expense.amount || 0);
     return totals;
@@ -42,16 +53,18 @@ function ExpensesPage({ expenses = [], onOpenAddModal }) {
     .map(([category, amount], index) => ({
       label: category.replace(/(^|_)([a-z])/g, (_, prefix, letter) => `${prefix ? ' ' : ''}${letter.toUpperCase()}`),
       amount,
-      percentage: augustTotal ? Math.round((amount / augustTotal) * 100) : 0,
+      percentage: currentMonthTotal ? Math.round((amount / currentMonthTotal) * 100) : 0,
       color: categoryColors[index % categoryColors.length],
     }));
 
-  let currentOffset = 0;
-  const donutSegments = categories.map((category) => {
-    const start = currentOffset;
-    currentOffset += category.percentage;
-    return `${category.color} ${start}% ${currentOffset}%`;
-  });
+  const donutSegments = categories.reduce((acc, category) => {
+    const start = acc.offset;
+    const end = start + category.percentage;
+    return {
+      offset: end,
+      segments: [...acc.segments, `${category.color} ${start}% ${end}%`],
+    };
+  }, { offset: 0, segments: [] }).segments;
 
   return (
     <main className="dashboard-canvas expenses-page">
@@ -70,27 +83,27 @@ function ExpensesPage({ expenses = [], onOpenAddModal }) {
         <div className="month-heading">
           <div>
             <span className="month-kicker">Current month</span>
-            <h2 className="month-title">August 2026</h2>
+            <h2 className="month-title">{currentMonthLabel}</h2>
           </div>
-          <span className="month-count">{augustExpenses.length} transactions</span>
+          <span className="month-count">{currentMonthExpenses.length} transactions</span>
         </div>
 
         <div className="expense-summary-grid">
           <div className="expense-summary-card">
             <span className="summary-label">Total spending</span>
-            <strong>{formatAmount(augustTotal)}</strong>
-            <span className="summary-note">August total</span>
+            <strong>{formatAmount(currentMonthTotal)}</strong>
+            <span className="summary-note">{currentMonthName} total</span>
           </div>
           <div className="expense-summary-card">
             <span className="summary-label">Total transactions</span>
-            <strong>{augustExpenses.length}</strong>
+            <strong>{currentMonthExpenses.length}</strong>
             <span className="summary-note">Recorded this month</span>
           </div>
         </div>
 
         <div className="month-expenses-layout">
           <div className="month-expense-list">
-            {augustExpenses.length > 0 ? augustExpenses.map((expense) => (
+            {currentMonthExpenses.length > 0 ? currentMonthExpenses.map((expense) => (
               <div className="expense-item" key={expense.id}>
                 <div className="expense-icon-badge expense-icon-primary">
                   <span className="material-symbols-outlined">receipt_long</span>
@@ -106,15 +119,15 @@ function ExpensesPage({ expenses = [], onOpenAddModal }) {
             )) : (
               <div className="month-empty-state">
                 <span className="material-symbols-outlined">receipt_long</span>
-                <strong>No August expenses yet</strong>
-                <span>Add an expense dated in August to see it here.</span>
+                <strong>No {currentMonthName} expenses yet</strong>
+                <span>Add an expense dated in {currentMonthName} to see it here.</span>
               </div>
             )}
           </div>
 
           <div className="expense-category-card">
             <div className="card-header">
-              <h3 className="card-title">August by category</h3>
+              <h3 className="card-title">{currentMonthName} by category</h3>
             </div>
             {categories.length > 0 ? (
               <div className="donut-content">
@@ -124,7 +137,7 @@ function ExpensesPage({ expenses = [], onOpenAddModal }) {
                 />
                 <div className="donut-center">
                   <span className="donut-center-label">Total</span>
-                  <span className="donut-center-value">{formatAmount(augustTotal)}</span>
+                  <span className="donut-center-value">{formatAmount(currentMonthTotal)}</span>
                 </div>
                 <div className="category-legend">
                   {categories.map((category) => (
@@ -139,7 +152,7 @@ function ExpensesPage({ expenses = [], onOpenAddModal }) {
                 </div>
               </div>
             ) : (
-              <div className="category-empty-state">Category data will appear after your first August expense.</div>
+              <div className="category-empty-state">Category data will appear after your first {currentMonthName} expense.</div>
             )}
           </div>
         </div>
@@ -149,15 +162,36 @@ function ExpensesPage({ expenses = [], onOpenAddModal }) {
         <div className="month-heading">
           <div>
             <span className="month-kicker">Previous month</span>
-            <h2 className="month-title">July 2026</h2>
+            <h2 className="month-title">{previousMonthLabel}</h2>
           </div>
-          <span className="month-count">0 transactions</span>
+          <span className="month-count">{previousMonthExpenses.length} transactions</span>
         </div>
-        <div className="month-empty-state month-empty-wide">
-          <span className="material-symbols-outlined">calendar_month</span>
-          <strong>No July data</strong>
-          <span>No expenses were recorded for this month.</span>
-        </div>
+        {previousMonthExpenses.length > 0 ? (
+          <div className="month-expenses-layout">
+            <div className="month-expense-list">
+              {previousMonthExpenses.map((expense) => (
+                <div className="expense-item" key={expense.id}>
+                  <div className="expense-icon-badge expense-icon-primary">
+                    <span className="material-symbols-outlined">receipt_long</span>
+                  </div>
+                  <div className="expense-details">
+                    <div className="expense-name">{expense.description || 'Expense'}</div>
+                    <div className="expense-meta">
+                      {expense.category || 'Other'} · {expense.date}
+                    </div>
+                  </div>
+                  <div className="expense-amount">-{formatAmount(Number(expense.amount || 0))}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="month-empty-state month-empty-wide">
+            <span className="material-symbols-outlined">calendar_month</span>
+            <strong>No {previousMonthName} data</strong>
+            <span>No expenses were recorded for this month.</span>
+          </div>
+        )}
       </section>
     </main>
   );
