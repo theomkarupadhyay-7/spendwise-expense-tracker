@@ -52,6 +52,10 @@ To run the project locally:
 
 5. Open the local URL displayed in your terminal.
 
+--- 
+## OR
+Run directly through https://spendwise-expense-tracker-rouge.vercel.app/
+
 ## 🎯 Project Purpose
 
 The primary purpose of SpendWise Tracker is to strengthen my understanding of frontend development by building a practical application.
