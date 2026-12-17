@@ -1,7 +1,21 @@
-import React from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { monthlyTrendData } from '../data/mockData';
 
-function SpendingTrend({ expenses = [] }) {
+function SpendingTrend({ expenses = [], isDataCleared = false, onResetData }) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleClickOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setIsMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isMenuOpen]);
+
   const now = new Date();
   const currentYear = now.getFullYear();
   const currentMonth = now.getMonth();
@@ -26,6 +40,8 @@ function SpendingTrend({ expenses = [] }) {
 
     return {
       ...item,
+      heightPercent: isDataCleared ? 0 : item.heightPercent,
+      isActive: isDataCleared ? false : item.isActive,
       month: monthDate.toLocaleString('en-US', { month: 'short' }),
       isCurrentMonth: false,
     };
@@ -45,9 +61,33 @@ function SpendingTrend({ expenses = [] }) {
     <div className="chart-card">
       <div className="card-header">
         <h3 className="card-title">Monthly Spending Trend</h3>
-        <button className="icon-btn-sm" aria-label="More options">
-          <span className="material-symbols-outlined">more_vert</span>
-        </button>
+        <div className="card-menu-wrapper" ref={menuRef}>
+          <button
+            type="button"
+            className="icon-btn-sm"
+            aria-label="Monthly spending trend options"
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            <span className="material-symbols-outlined">more_vert</span>
+          </button>
+          {isMenuOpen && (
+            <div className="card-dropdown-menu" role="menu">
+              <button
+                type="button"
+                role="menuitem"
+                className="card-dropdown-item danger"
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  onResetData?.();
+                }}
+              >
+                <span className="material-symbols-outlined">restart_alt</span>
+                <span>Reset Data</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="chart-content">

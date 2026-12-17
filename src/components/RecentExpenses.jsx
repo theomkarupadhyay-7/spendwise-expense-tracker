@@ -1,7 +1,21 @@
-import React from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { recentExpensesData } from '../data/mockData';
 
-function RecentExpenses({ searchTerm = '', expenses = [] }) {
+function RecentExpenses({ searchTerm = '', expenses = [], isDataCleared = false, onResetData }) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleClickOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setIsMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isMenuOpen]);
+
   // Format newly added expenses to match the display structure
   const formattedNewExpenses = expenses.map((item) => ({
     id: item.id,
@@ -14,8 +28,10 @@ function RecentExpenses({ searchTerm = '', expenses = [] }) {
     iconColor: 'var(--color-primary-container)',
   }));
 
-  // Combine new user expenses with initial sample expenses (new items first)
-  const combinedExpenses = [...formattedNewExpenses, ...recentExpensesData];
+  // Combine new user expenses with initial sample expenses unless cleared
+  const combinedExpenses = isDataCleared
+    ? formattedNewExpenses
+    : [...formattedNewExpenses, ...recentExpensesData];
 
   // Filter expenses based on search term typed in header search input
   const filteredExpenses = combinedExpenses.filter((item) =>
@@ -27,7 +43,36 @@ function RecentExpenses({ searchTerm = '', expenses = [] }) {
     <div className="recent-expenses-card">
       <div className="card-header flex-between">
         <h3 className="card-title">Recent Expenses</h3>
-        <button className="link-btn">View All</button>
+        <div className="card-header-actions">
+          <button className="link-btn" type="button">View All</button>
+          <div className="card-menu-wrapper" ref={menuRef}>
+            <button
+              type="button"
+              className="icon-btn-sm"
+              aria-label="Recent expenses options"
+              aria-expanded={isMenuOpen}
+              onClick={() => setIsMenuOpen((open) => !open)}
+            >
+              <span className="material-symbols-outlined">more_vert</span>
+            </button>
+            {isMenuOpen && (
+              <div className="card-dropdown-menu" role="menu">
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="card-dropdown-item danger"
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    onResetData?.();
+                  }}
+                >
+                  <span className="material-symbols-outlined">restart_alt</span>
+                  <span>Reset Data</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
 
       <div className="expenses-list">

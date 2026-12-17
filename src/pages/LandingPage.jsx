@@ -10,8 +10,9 @@ import './LandingPage.css';
 const rotatingPhrases = [
   'Smarter spending',
   'Better saving',
-  'Financial awareness',
-  'Pinpoint accuracy',
+  'Every rupee kept is leverage.',
+  'Our expertise, your investment',
+  'Your Money, in action',
 ];
 
 function LandingPage() {
@@ -58,7 +59,7 @@ function LandingPage() {
             <div className="landing-rotate-wrap">
               <TextRotate
                 texts={rotatingPhrases}
-                rotationInterval={2500}
+                rotationInterval={3000}
                 staggerDuration={0.025}
                 staggerFrom="last"
                 mainClassName="landing-rotate-pill"

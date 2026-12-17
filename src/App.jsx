@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import MetricCard from './components/MetricCard';
@@ -38,6 +38,12 @@ function App() {
 
     return Number.isFinite(parsedBalance) ? parsedBalance : 12450.00;
   });
+  const [isRecentCleared, setIsRecentCleared] = useState(() => (
+    localStorage.getItem('spendwise-recent-cleared') === 'true'
+  ));
+  const [isTrendCleared, setIsTrendCleared] = useState(() => (
+    localStorage.getItem('spendwise-trend-cleared') === 'true'
+  ));
 
   useEffect(() => {
     localStorage.setItem(
@@ -49,6 +55,14 @@ function App() {
   useEffect(() => {
     localStorage.setItem('spendwise-balance', String(baseBalance));
   }, [baseBalance]);
+
+  useEffect(() => {
+    localStorage.setItem('spendwise-recent-cleared', String(isRecentCleared));
+  }, [isRecentCleared]);
+
+  useEffect(() => {
+    localStorage.setItem('spendwise-trend-cleared', String(isTrendCleared));
+  }, [isTrendCleared]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -85,10 +99,24 @@ function App() {
 
   const handleResetAll = () => {
     setExpenses([]);
-    setBaseBalance(0.00)
+    setBaseBalance(0.00);
     setSearchTerm('');
+    setIsRecentCleared(true);
+    setIsTrendCleared(true);
     localStorage.removeItem('spendwise-expenses');
     localStorage.removeItem('spendwise-balance');
+  };
+
+  const handleResetRecentData = () => {
+    setIsRecentCleared(true);
+    setExpenses([]);
+    localStorage.removeItem('spendwise-expenses');
+  };
+
+  const handleResetTrendData = () => {
+    setIsTrendCleared(true);
+    setExpenses([]);
+    localStorage.removeItem('spendwise-expenses');
   };
 
   const transactionCount = expenses.length;
@@ -189,12 +217,21 @@ function App() {
           <div className="content-grid">
             {/* Left Column: Visual Charts */}
             <div className="charts-column">
-              <SpendingTrend expenses={expenses} />
+              <SpendingTrend
+                expenses={expenses}
+                isDataCleared={isTrendCleared}
+                onResetData={handleResetTrendData}
+              />
               <SpendingByCategory />
             </div>
 
             {/* Right Column: Transaction Feed */}
-            <RecentExpenses searchTerm={searchTerm} expenses={expenses} />
+            <RecentExpenses
+              searchTerm={searchTerm}
+              expenses={expenses}
+              isDataCleared={isRecentCleared}
+              onResetData={handleResetRecentData}
+            />
           </div>
 
           {/* Reset All Button */}
