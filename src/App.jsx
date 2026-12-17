@@ -3,13 +3,13 @@ import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import MetricCard from './components/MetricCard';
 import SpendingTrend from './components/SpendingTrend';
-import SpendingByCategory from './components/SpendingByCategory';
 import RecentExpenses from './components/RecentExpenses';
 import AddExpenseModal from './components/AddExpenseModal';
 import AddBalanceModal from './components/AddBalanceModal';
 import ExpensesPage from './components/ExpensesPage';
 import SettingsPage from './components/SettingsPage';
 import InvestmentPage from './components/InvestmentPage';
+import AnalyticsPage from './components/AnalyticsPage';
 import { metricsData } from './data/mockData';
 import './App.css';
 
@@ -170,6 +170,13 @@ function App() {
             spending={totalSpent}
             onOpenBalanceModal={() => setIsBalanceModalOpen(true)}
           />
+        ) : activeTab === 'analytics' ? (
+          <AnalyticsPage
+            expenses={expenses}
+            isTrendCleared={isTrendCleared}
+            isRecentCleared={isRecentCleared}
+            onResetTrendData={handleResetTrendData}
+          />
         ) : activeTab === 'settings' ? (
           <SettingsPage
             theme={theme}
@@ -222,7 +229,6 @@ function App() {
                 isDataCleared={isTrendCleared}
                 onResetData={handleResetTrendData}
               />
-              <SpendingByCategory />
             </div>
 
             {/* Right Column: Transaction Feed */}
