@@ -17,10 +17,11 @@ SpendWise Tracker is a personal project I'm building to improve my frontend deve
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** [Add your framework/library]
-- **Styling:** [Add your styling technology]
+- **Frontend:** React + Vite
+- **Styling:** Vanilla CSS 
 - **Language:** JavaScript
 - **Tools:** Git & GitHub
+- **Design:** 21st dev
 
 ## 🚀 Getting Started
 
