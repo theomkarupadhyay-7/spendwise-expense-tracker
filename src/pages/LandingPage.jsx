@@ -67,7 +67,7 @@ function LandingPage() {
             </div>
 
             <p className="landing-subtitle">
-              Track expenses, manage budgets and make smarter financial decisions — all in one place.
+              Track expenses, manage budgets , invest and make smarter financial decisions — all in one place.
             </p>
 
             <div className="landing-actions">
