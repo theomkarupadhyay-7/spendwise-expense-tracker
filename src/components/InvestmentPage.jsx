@@ -8,11 +8,11 @@ const investmentOptions = [
 ];
 
 const companies = [
-  { name: 'Groww',logo: '/logos/groww.jpg', type: 'Investment platform', change: '+2.48%', status: 'Popular' },
-  { name: 'Aditya Birla Capital', type: 'Mutual funds & wealth', change: '+1.82%', status: 'Featured' },
-  { name: 'Tata Investment Corporation', type: 'Investment company', change: '+1.24%', status: 'Steady' },
-  { name: 'HDFC Asset Management', type: 'Mutual funds', change: '+0.96%', status: 'Featured' },
-  { name: 'Zerodha', type: 'Stocks & ETFs', change: '+0.74%', status: 'Popular' },
+  { name: 'Groww',logo: '/logos/groww.jpg', type: 'Investment platform', change: '-', status: 'Popular' },
+  { name: 'Aditya Birla Capital', type: 'Mutual funds & wealth', change: '-', status: 'Featured' },
+  { name: 'Tata Investment Corporation', type: 'Investment company', change: '-', status: 'Steady' },
+  { name: 'HDFC Asset Management', type: 'Mutual funds', change: '-', status: 'Featured' },
+  { name: 'Zerodha', type: 'Stocks & ETFs', change: '-', status: 'Popular' },
 ];
 
 function formatAmount(amount) {
@@ -66,7 +66,7 @@ function InvestmentPage({ balance, spending, onOpenBalanceModal }) {
             <h2>Investment options</h2>
             <p>Choose a path that matches your goals.</p>
           </div>
-          <span className="material-symbols-outlined section-heading-mark">auto_awesome</span>
+          <span className="material-symbols-outlined section-heading-mark"></span>
         </div>
         <div className="investment-options-grid">
           {investmentOptions.map((option) => (
@@ -96,13 +96,12 @@ function InvestmentPage({ balance, spending, onOpenBalanceModal }) {
             <h2>Explore companies</h2>
             <p>Discover popular Indian investment platforms and companies.</p>
           </div>
-          <span className="company-market-status"><span /> Market watch</span>
+          <span className="company-market-status"><span /> </span>
         </div>
         <div className="company-table-wrap">
           <div className="company-table company-table-head">
             <span>Company</span>
             <span>Type</span>
-            <span>Today</span>
             <span>Action</span>
           </div>
           {companies.map((company) => (

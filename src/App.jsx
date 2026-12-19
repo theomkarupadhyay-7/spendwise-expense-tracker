@@ -10,6 +10,7 @@ import ExpensesPage from './components/ExpensesPage';
 import SettingsPage from './components/SettingsPage';
 import InvestmentPage from './components/InvestmentPage';
 import AnalyticsPage from './components/AnalyticsPage';
+import ProfilePage from './components/ProfilePage';
 import { metricsData } from './data/mockData';
 import './App.css';
 
@@ -177,6 +178,8 @@ function App() {
             isRecentCleared={isRecentCleared}
             onResetTrendData={handleResetTrendData}
           />
+        ) : activeTab === 'profile' ? (
+          <ProfilePage />
         ) : activeTab === 'settings' ? (
           <SettingsPage
             theme={theme}

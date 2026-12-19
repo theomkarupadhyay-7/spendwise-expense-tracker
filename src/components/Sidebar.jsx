@@ -1,5 +1,3 @@
-import React from 'react';
-
 function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile }) {
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
@@ -71,7 +69,14 @@ function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile }) {
             <button className="premium-cta" type="button">Try Pro</button>
           </div>
 
-          <div className="user-profile">
+          <button
+            type="button"
+            className={`user-profile user-profile-btn ${activeTab === 'profile' ? 'active' : ''}`}
+            onClick={() => {
+              setActiveTab('profile');
+              onCloseMobile();
+            }}
+          >
             <img
               src="https://www.flaticon.com/free-icon/user_219988"
               alt="You"
@@ -81,7 +86,7 @@ function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile }) {
               <span className="user-name">You</span>
               <span className="user-plan">Premium User</span>
             </div>
-          </div>
+          </button>
         </div>
       </aside>
     </>
