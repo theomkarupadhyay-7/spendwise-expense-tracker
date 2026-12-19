@@ -1371,6 +1371,97 @@
   transform: translateY(-1px);
   opacity: 0.92;
 }
+
+/* Premium Modal */
+.modal-overlay.premium-overlay {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background-color: rgba(8, 12, 24, 0.58);
+}
+
+.modal-card.premium-modal-card {
+  width: min(650px , 70vw);
+  max-width: 650px;
+  min-height: auto;
+  padding: 1px;
+}
+
+.premium-modal-badge {
+  background-color: rgba(0, 82, 255, 0.12);
+}
+
+.premium-modal-subtitle {
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+  margin-top: 2px;
+}
+
+.premium-modal-body {
+  flex: 1;
+  padding: 28px 36px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.premium-features-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.premium-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.premium-feature-icon {
+  color: var(--color-primary-container);
+  font-size: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.premium-feature-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.premium-feature-copy strong {
+  font-size: 14px;
+  color: var(--color-on-surface);
+}
+
+.premium-feature-copy span {
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+  line-height: 1.45;
+}
+
+.payment-gateway-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background-color: #6b7280;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  cursor: not-allowed;
+}
+
+.payment-gateway-box .material-symbols-outlined {
+  font-size: 18px;
+}
 .recent-expenses-card {
   height: 100%;
 }

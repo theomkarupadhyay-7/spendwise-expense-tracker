@@ -1,4 +1,4 @@
-function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile }) {
+function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile, onOpenPremiumModal }) {
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
     { id: 'expenses', label: 'Expenses', icon: 'payments' },
@@ -66,7 +66,16 @@ function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile }) {
               <strong>Get SpendWise Premium</strong>
               <span>Unlock premium features</span>
             </div>
-            <button className="premium-cta" type="button">Buy Now</button>
+            <button
+              className="premium-cta"
+              type="button"
+              onClick={() => {
+                onOpenPremiumModal?.();
+                onCloseMobile();
+              }}
+            >
+              Buy Now
+            </button>
           </div>
 
           <button
@@ -78,7 +87,7 @@ function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile }) {
             }}
           >
             <img
-              src="https://www.flaticon.com/free-icon/user_219988"
+              src="https://www.flaticon.com/free-icon/user_219956"
               alt="You"
               className="user-avatar"
             />

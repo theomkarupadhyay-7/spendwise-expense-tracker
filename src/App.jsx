@@ -11,6 +11,7 @@ import SettingsPage from './components/SettingsPage';
 import InvestmentPage from './components/InvestmentPage';
 import AnalyticsPage from './components/AnalyticsPage';
 import ProfilePage from './components/ProfilePage';
+import PremiumModal from './components/PremiumModal';
 import { metricsData } from './data/mockData';
 import './App.css';
 
@@ -27,6 +28,7 @@ function App() {
   const [searchTerm, setSearchTerm] = useState('');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isBalanceModalOpen, setIsBalanceModalOpen] = useState(false);
+  const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [expenses, setExpenses] = useState(() => {
     const savedExpenses = localStorage.getItem('spendwise-expenses');
@@ -151,6 +153,7 @@ function App() {
         setActiveTab={setActiveTab}
         isOpenMobile={isMobileSidebarOpen}
         onCloseMobile={() => setIsMobileSidebarOpen(false)}
+        onOpenPremiumModal={() => setIsPremiumModalOpen(true)}
       />
 
       {/* Main Workspace Wrapper */}
@@ -266,6 +269,12 @@ function App() {
         onClose={() => setIsBalanceModalOpen(false)}
         currentBalance={currentBalance}
         onSaveBalance={handleSaveBalance}
+      />
+
+      {/* SpendWise Premium Modal */}
+      <PremiumModal
+        isOpen={isPremiumModalOpen}
+        onClose={() => setIsPremiumModalOpen(false)}
       />
     </div>
   );
