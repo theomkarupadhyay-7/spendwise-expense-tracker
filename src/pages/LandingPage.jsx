@@ -53,7 +53,7 @@ function LandingPage() {
             </div>
 
             <h1 className="landing-title">
-              Take control of your money.
+          Keep your money  Safe and Sound!
             </h1>
 
             <div className="landing-rotate-wrap">
