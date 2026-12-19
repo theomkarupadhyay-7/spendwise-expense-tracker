@@ -63,10 +63,10 @@ function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile }) {
               <span className="material-symbols-outlined icon-fill">workspace_premium</span>
             </div>
             <div className="premium-card-copy">
-              <strong>Get Premium Pro</strong>
-              <span>Try it free for 1 month</span>
+              <strong>Get SpendWise Premium</strong>
+              <span>Unlock premium features</span>
             </div>
-            <button className="premium-cta" type="button">Try Pro</button>
+            <button className="premium-cta" type="button">Buy Now</button>
           </div>
 
           <button
@@ -84,7 +84,7 @@ function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile }) {
             />
             <div className="user-info">
               <span className="user-name">You</span>
-              <span className="user-plan">Premium User</span>
+              <span className="user-plan">Regular User</span>
             </div>
           </button>
         </div>
