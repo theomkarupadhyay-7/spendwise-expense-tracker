@@ -86,11 +86,21 @@ function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile, onOpenP
               onCloseMobile();
             }}
           >
-            <img
-              src="https://www.flaticon.com/free-icon/user_219956"
-              alt="You"
-              className="user-avatar"
-            />
+            {user?.user_metadata?.avatar_url ? (
+              <img
+                src={user.user_metadata.avatar_url}
+                alt={user.user_metadata?.full_name || user.email}
+                className="user-avatar"
+              />
+            ) : (
+              <div className={`user-avatar user-avatar-fallback ${user ? 'signed-in' : ''}`}>
+                {user ? (
+                  <span>{(user.user_metadata?.full_name || user.email || 'U').charAt(0).toUpperCase()}</span>
+                ) : (
+                  <span className="material-symbols-outlined">person</span>
+                )}
+              </div>
+            )}
             <div className="user-info">
               <span className="user-name">{user?.user_metadata?.full_name || (user ? 'Account' : 'You')}</span>
               <span className="user-plan">{user ? user.email : 'Regular User'}</span>

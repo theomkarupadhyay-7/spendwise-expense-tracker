@@ -189,6 +189,7 @@ function App() {
           theme={theme}
           onToggleTheme={() => setTheme((currentTheme) => currentTheme === 'light' ? 'dark' : 'light')}
           onToggleMobileSidebar={() => setIsMobileSidebarOpen(true)}
+          user={user}
         />
 
         {/* Dashboard Main Canvas */}

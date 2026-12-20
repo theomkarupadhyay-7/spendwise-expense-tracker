@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-function Header({ searchTerm, setSearchTerm, theme, onToggleTheme, onToggleMobileSidebar }) {
+function Header({ searchTerm, setSearchTerm, theme, onToggleTheme, onToggleMobileSidebar, user }) {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const notificationRef = useRef(null);
 
@@ -66,11 +66,24 @@ function Header({ searchTerm, setSearchTerm, theme, onToggleTheme, onToggleMobil
             </div>
           )}
         </div>
-        <img
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgUm94YGpIk3ww8Hni2yVyQzfdai6ab56BeI4kDgSUhGiUlmIBINBxnGr9TSWo7wHfPLWjzRuPWGrZXs8C_v127zbUUIGeJ6gAJ8XUGdiEHBxPp-iHwdI2NVBwoi22YyZWmMRivoh3cE5kSsYg0-sRCOH2nxnx8WaUgFZE2AoQbWl9rwOIEKPwut5VsXM1hlKsQYS9yT_tPAn6FjecTcWmB1NDI-YNcU-y6XCvganGq3gl0o0yD1vo"
-          alt="Chavan"
-          className="header-avatar"
-        />
+        {user?.user_metadata?.avatar_url ? (
+          <img
+            src={user.user_metadata.avatar_url}
+            alt={user.user_metadata?.full_name || user.email}
+            className="header-avatar"
+          />
+        ) : (
+          <div
+            className={`header-avatar header-avatar-fallback ${user ? 'signed-in' : ''}`}
+            title={user ? (user.user_metadata?.full_name || user.email) : 'Guest'}
+          >
+            {user ? (
+              <span>{(user.user_metadata?.full_name || user.email || 'U').charAt(0).toUpperCase()}</span>
+            ) : (
+              <span className="material-symbols-outlined">person</span>
+            )}
+          </div>
+        )}
       </div>
     </header>
   );

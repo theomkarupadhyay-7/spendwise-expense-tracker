@@ -229,6 +229,23 @@
   border-radius: var(--radius-full);
   object-fit: cover;
   border: 1px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.user-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.user-avatar-fallback.signed-in {
+  background-color: var(--color-primary-container);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
 .user-info {
@@ -381,6 +398,27 @@
   object-fit: cover;
   border: 1px solid var(--color-outline-variant);
   margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.header-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface-low);
+  color: var(--color-on-surface-variant);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.header-avatar-fallback .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.header-avatar-fallback.signed-in {
+  background-color: var(--color-primary-container);
+  color: #ffffff;
+  border-color: transparent;
 }
 
 /* Dashboard Canvas Layout */
