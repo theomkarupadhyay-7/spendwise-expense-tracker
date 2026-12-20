@@ -1,4 +1,40 @@
-function ProfilePage() {
+import { useNavigate } from 'react-router-dom';
+
+function ProfilePage({ user, onSignOut }) {
+  const navigate = useNavigate();
+
+  if (user) {
+    const displayName = user.user_metadata?.full_name || user.email || 'SpendWise User';
+
+    return (
+      <main className="dashboard-canvas profile-page">
+        <section className="profile-empty-content profile-signed-in">
+          <div className="profile-icon-stage">
+            <div className="profile-empty-icon profile-verified-icon">
+              <span className="material-symbols-outlined">verified_user</span>
+            </div>
+            <span className="profile-floating-wave" aria-hidden="true">👋</span>
+          </div>
+
+          <div className="profile-greeting">
+            <h1 className="profile-hello-heading">Hello!</h1>
+            <p className="profile-username-slim">{displayName}</p>
+          </div>
+
+          <p className="profile-empty-subtitle">
+            Signed in as {user.email}. Your account is connected with Supabase.
+          </p>
+
+          <div className="profile-auth-actions">
+            <button type="button" className="btn-auth-register" onClick={onSignOut}>
+              Sign Out
+            </button>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <main className="dashboard-canvas profile-page">
       <section className="profile-empty-content">
@@ -18,10 +54,18 @@ function ProfilePage() {
         </p>
 
         <div className="profile-auth-actions">
-          <button type="button" className="btn-auth-login">
+          <button
+            type="button"
+            className="btn-auth-login"
+            onClick={() => navigate('/auth?mode=login')}
+          >
             Login
           </button>
-          <button type="button" className="btn-auth-register">
+          <button
+            type="button"
+            className="btn-auth-register"
+            onClick={() => navigate('/auth?mode=register')}
+          >
             Register
           </button>
         </div>

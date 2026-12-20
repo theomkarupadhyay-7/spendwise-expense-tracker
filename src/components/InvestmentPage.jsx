@@ -148,3 +148,4 @@ function InvestmentPage({ balance, spending, onOpenBalanceModal }) {
 }
 
 export default InvestmentPage;
+// spenwiseomkar

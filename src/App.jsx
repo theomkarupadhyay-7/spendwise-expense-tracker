@@ -13,6 +13,7 @@ import AnalyticsPage from './components/AnalyticsPage';
 import ProfilePage from './components/ProfilePage';
 import PremiumModal from './components/PremiumModal';
 import { metricsData } from './data/mockData';
+import { isSupabaseConfigured, supabase } from './lib/supabase';
 import './App.css';
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
   const [isBalanceModalOpen, setIsBalanceModalOpen] = useState(false);
   const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [user, setUser] = useState(null);
   const [expenses, setExpenses] = useState(() => {
     const savedExpenses = localStorage.getItem('spendwise-expenses');
 
@@ -71,6 +73,27 @@ function App() {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('spendwise-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) return;
+
+    supabase.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user ?? null);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleSignOut = async () => {
+    if (supabase) {
+      await supabase.auth.signOut();
+    }
+    setUser(null);
+  };
 
   const handleAddExpense = (newExpense) => {
     setExpenses((previousExpenses) => [
@@ -154,6 +177,7 @@ function App() {
         isOpenMobile={isMobileSidebarOpen}
         onCloseMobile={() => setIsMobileSidebarOpen(false)}
         onOpenPremiumModal={() => setIsPremiumModalOpen(true)}
+        user={user}
       />
 
       {/* Main Workspace Wrapper */}
@@ -182,7 +206,7 @@ function App() {
             onResetTrendData={handleResetTrendData}
           />
         ) : activeTab === 'profile' ? (
-          <ProfilePage />
+          <ProfilePage user={user} onSignOut={handleSignOut} />
         ) : activeTab === 'settings' ? (
           <SettingsPage
             theme={theme}

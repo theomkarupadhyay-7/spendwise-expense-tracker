@@ -1,4 +1,4 @@
-function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile, onOpenPremiumModal }) {
+function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile, onOpenPremiumModal, user }) {
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
     { id: 'expenses', label: 'Expenses', icon: 'payments' },
@@ -92,8 +92,8 @@ function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile, onOpenP
               className="user-avatar"
             />
             <div className="user-info">
-              <span className="user-name">You</span>
-              <span className="user-plan">Regular User</span>
+              <span className="user-name">{user?.user_metadata?.full_name || (user ? 'Account' : 'You')}</span>
+              <span className="user-plan">{user ? user.email : 'Regular User'}</span>
             </div>
           </button>
         </div>
