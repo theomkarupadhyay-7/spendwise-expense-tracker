@@ -771,7 +771,7 @@
 .company-market-status span { width: 7px; height: 7px; border-radius: var(--radius-full); background-color: #25a56a; }
 .company-table { display: grid; grid-template-columns: 1.5fr 1.2fr 0.6fr 0.7fr; align-items: center; width: 100%; gap: var(--spacing-sm); padding: 12px var(--spacing-md); text-align: left; }
 .company-table-head { color: var(--color-on-surface-variant); font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
-.company-table-row { border: none; border-top: 1px solid var(--color-outline-variant); background-color: transparent; color: var(--color-on-surface); cursor: pointer; transition: background-color 0.2s ease, padding-left 0.2s ease; }
+.company-table-row { border: none; border-top: 1px solid var(--color-outline-variant); background-color: transparent; color: var(--color-on-surface); text-decoration: none; cursor: pointer; transition: background-color 0.2s ease, padding-left 0.2s ease; }
 .company-table-row:hover { background-color: var(--color-surface-low); padding-left: calc(var(--spacing-md) + 4px); }
 .company-name-cell { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .company-avatar { display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; flex-shrink: 0; border-radius: var(--radius-md); background-color: #ffe1c2; color: #a94e12; font-weight: 700; }

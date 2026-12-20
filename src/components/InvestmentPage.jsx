@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 const investmentOptions = [
   { name: 'Mutual Funds', icon: 'pie_chart', description: 'Diversified funds managed by experts' },
@@ -8,11 +8,11 @@ const investmentOptions = [
 ];
 
 const companies = [
-  { name: 'Groww',logo: '/logos/groww.jpg', type: 'Investment platform', change: '-', status: 'Popular' },
-  { name: 'Aditya Birla Capital', type: 'Mutual funds & wealth', change: '-', status: 'Featured' },
-  { name: 'Tata Investment Corporation', type: 'Investment company', change: '-', status: 'Steady' },
-  { name: 'HDFC Asset Management', type: 'Mutual funds', change: '-', status: 'Featured' },
-  { name: 'Zerodha', type: 'Stocks & ETFs', change: '-', status: 'Popular' },
+  { name: 'Groww', logo: '/logos/groww.jpg', type: 'Investment platform', change: '-', status: 'Popular', url: 'https://groww.in/' },
+  { name: 'Aditya Birla Capital', logo: '/logos/birla.webp', type: 'Mutual funds & wealth', change: '-', status: 'Featured', url: 'https://www.adityabirlacapital.com/' },
+  { name: 'Tata Investment Corporation', type: 'Investment company', logo: './logos/tata.jpg',  change: '-', status: 'Steady', url: 'https://tatainvestment.com/' },
+  { name: 'HDFC Asset Management', type: 'Mutual funds', change: '-', status: 'Featured', url: 'https://www.hdfcfund.com/' },
+  { name: 'Zerodha', logo: './logos/box.png ',type: 'Stocks & ETFs', change: '-', status: 'Popular', url: 'https://zerodha.com/' },
 ];
 
 function formatAmount(amount) {
@@ -105,7 +105,13 @@ function InvestmentPage({ balance, spending, onOpenBalanceModal }) {
             <span>Action</span>
           </div>
           {companies.map((company) => (
-            <button className="company-table company-table-row" type="button" key={company.name}>
+            <a
+              className="company-table company-table-row"
+              href={company.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              key={company.name}
+            >
               <span className="company-name-cell">
                 {company.logo ? (
   <img
@@ -121,7 +127,7 @@ function InvestmentPage({ balance, spending, onOpenBalanceModal }) {
               <span className="company-type">{company.type}</span>
               <span className="company-change">{company.change}</span>
               <span className="company-action">View <span className="material-symbols-outlined">arrow_forward</span></span>
-            </button>
+            </a>
           ))}
         </div>
       </section>

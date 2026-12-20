@@ -14,7 +14,7 @@ export const metricsData = [
     id: 'spending',
     title: "This Month's Spending",
     value: '₹2,240.50',
-    trend: '+8%',
+    trend: '',
     trendLabel: 'vs last month',
     icon: 'trending_up',
     iconBgClass: 'bg-error-container',
