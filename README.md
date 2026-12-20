@@ -154,10 +154,6 @@ spendwise-expense-tracker/
 - The Premium dialog is a feature preview; its payment gateway is not yet implemented.
 - Investment information links to external destinations; the app does not execute trades or provide brokerage services.
 
-## Design
-
-The project includes a dedicated [DESIGN.md](./DESIGN.md) document covering the visual direction, color tokens, typography, spacing, component patterns, and responsive layout.
-
 ## Deployment
 
 The production app is deployed on Vercel:
