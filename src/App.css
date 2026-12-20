@@ -765,7 +765,7 @@
 .investment-option-copy { flex: 1; }
 .investment-option h3 { color: var(--color-on-surface); font-size: 15px; }
 .investment-option p { margin-top: 4px; color: var(--color-on-surface-variant); font-size: 12px; line-height: 1.4; }
-.invest-button { align-self: flex-start; padding: 7px 12px; border: 1px solid #ed8b36; border-radius: var(--radius-sm); background-color: transparent; color: #c9651c; font-size: 12px; font-weight: 700; cursor: pointer; }
+.invest-button { align-self: flex-start; padding: 7px 12px; border: 1px solid #ed8b36; border-radius: var(--radius-sm); background-color: transparent; color: #c9651c; font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer; }
 .invest-button:hover { background-color: #ed8b36; color: #ffffff; }
 .company-market-status { display: inline-flex; align-items: center; gap: 6px; color: var(--color-on-surface-variant); font-size: 12px; }
 .company-market-status span { width: 7px; height: 7px; border-radius: var(--radius-full); background-color: #25a56a; }

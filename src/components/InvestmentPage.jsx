@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 const investmentOptions = [
-  { name: 'Mutual Funds', icon: 'pie_chart', description: 'Diversified funds managed by experts' },
+  { name: 'Mutual Funds', url: 'https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-funds-etfs/mutual-funds/', icon: 'pie_chart', description: 'Diversified funds managed by experts' },
   { name: 'ETF Stocks', icon: 'candlestick_chart', description: 'Trade baskets of listed securities' },
   { name: 'Gold', icon: 'diamond', description: 'Build a hedge with digital gold' },
   { name: 'Real Estate', icon: 'domain', description: 'Explore property-backed opportunities' },
@@ -78,13 +78,25 @@ function InvestmentPage({ balance, spending, onOpenBalanceModal }) {
                 <h3>{option.name}</h3>
                 <p>{option.description}</p>
               </div>
-              <button
-                className="invest-button"
-                type="button"
-                onClick={() => setSelectedOption(option.name)}
-              >
-                {selectedOption === option.name ? 'Selected' : 'Invest'}
-              </button>
+              {option.url ? (
+                <a
+                  className="invest-button"
+                  href={option.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setSelectedOption(option.name)}
+                >
+                  {selectedOption === option.name ? 'Selected' : 'Invest'}
+                </a>
+              ) : (
+                <button
+                  className="invest-button"
+                  type="button"
+                  onClick={() => setSelectedOption(option.name)}
+                >
+                  {selectedOption === option.name ? 'Selected' : 'Invest'}
+                </button>
+              )}
             </div>
           ))}
         </div>
