@@ -153,6 +153,40 @@
   color: var(--color-on-surface-variant);
 }
 
+.auth-field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.auth-forgot-btn,
+.auth-secondary-link {
+  background: transparent;
+  border: none;
+  color: var(--color-primary-container);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+:root[data-theme='dark'] .auth-forgot-btn,
+:root[data-theme='dark'] .auth-secondary-link {
+  color: var(--color-primary-fixed-dim);
+}
+
+.auth-forgot-btn:hover,
+.auth-secondary-link:hover {
+  text-decoration: underline;
+}
+
+.auth-secondary-link {
+  align-self: center;
+  margin-top: 4px;
+  font-size: 13px;
+}
+
 .auth-field input {
   width: 100%;
   padding: 11px 14px;
