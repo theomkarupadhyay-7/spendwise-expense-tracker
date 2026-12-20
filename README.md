@@ -21,13 +21,6 @@ SpendWise is designed to make day-to-day money management easier through a clean
 - View a monthly spending trend.
 - Clear dashboard sample data or reset locally stored expense data.
 
-### Expense management
-- Review transactions grouped into the current and previous month.
-- See monthly spending totals and transaction counts.
-- Explore category-wise spending summaries.
-- Record expenses under Food & Dining, Transportation, Housing & Utilities, Entertainment, Shopping, and Other.
-- Choose Credit Card, Cash, Bank Transfer, or UPI as the payment method.
-
 ### Analytics
 - Visualize spending by category with a dynamic donut chart.
 - Review monthly spending trends.
@@ -44,17 +37,13 @@ SpendWise is designed to make day-to-day money management easier through a clean
 - Currency selection in settings (INR, USD, and EUR).
 - Responsive sidebar navigation for smaller screens.
 
-### Landing page
-- Animated headline text and floating visual elements.
-- Entry points to the dashboard and project repository.
-
 ---
 
 ## Tech Stack
 
 | Area | Technology |
 | --- | --- |
-| UI | React 19 |
+| UI | React  |
 | Build tool & dev server | Vite 8 |
 | Language | JavaScript (ES modules) |
 | Routing | React Router 7 |
@@ -185,10 +174,6 @@ npm run build
 
 SpendWise is an actively evolving project. The core dashboard, expense-entry flow, local data handling, analytics views, investment discovery UI, responsive navigation, and Supabase authentication screens are present. Some data experiences are still local or illustrative, and planned capabilities such as cloud-synced financial records and premium payments are not implemented yet.
 
-## Contributing
-
-This is a personal learning and development project. Suggestions, bug reports, and improvements are welcome through GitHub Issues.
-
 ---
 
-**Built with React, Vite, and a focus on making personal finance easier to understand.**
+**Built as my personal development learning project.**
