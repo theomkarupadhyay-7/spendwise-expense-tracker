@@ -22,6 +22,7 @@ SpendWise Tracker is a personal project I'm building to improve my frontend deve
 - **Language:** JavaScript
 - **Tools:** Git & GitHub
 - **Design:** 21st dev
+- **Auth:** Supabaase
 
 ## 🚀 Getting Started
 
@@ -69,6 +70,7 @@ Through this project, I'm learning and practising:
 - Dynamic rendering of data.
 - UI/UX design principles.
 - Responsive web development.
+- OAuth handeling
 
 ## 📌 Future Improvements
 
