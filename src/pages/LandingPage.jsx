@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { TextRotate } from '../components/ui/text-rotate';
 import { Floating, FloatingElement } from '../components/ui/parallax-floating';
@@ -17,9 +18,22 @@ const rotatingPhrases = [
 
 function LandingPage() {
   const navigate = useNavigate();
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem('spendwise-theme');
+    return savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('spendwise-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+  };
 
   return (
-    <div className="landing-page">
+    <div className={`landing-page ${theme === 'light' ? 'landing-light' : ''}`}>
       <section className="landing-hero-section">
         <Floating sensitivity={0.9} className="landing-parallax-stage">
           <FloatingElement depth={14} className="landing-float-card landing-float-1">
@@ -47,13 +61,20 @@ function LandingPage() {
           </FloatingElement>
 
           <div className="landing-hero">
-            <div className="landing-badge">
+            <button
+              type="button"
+              className="landing-badge landing-theme-switch"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              aria-pressed={theme === 'light'}
+              title={`Click to switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            >
               <span className="material-symbols-outlined icon-fill">account_balance_wallet</span>
               <span>SpendWise</span>
-            </div>
+            </button>
 
             <h1 className="landing-title">
-          Keep your money  Safe and Sound!
+              Keep your money Safe and Sound!
             </h1>
 
             <div className="landing-rotate-wrap">
@@ -75,7 +96,11 @@ function LandingPage() {
                 <span>Get Started</span>
                 <span className="material-symbols-outlined">arrow_forward</span>
               </button>
-              <button type="button" className="landing-learn-more" onClick={() => window.open('https://github.com/theomkarupadhyay-7/spendwise-expense-tracker', '_blank')}>
+              <button
+                type="button"
+                className="landing-learn-more"
+                onClick={() => window.open('https://github.com/theomkarupadhyay-7/spendwise-expense-tracker', '_blank')}
+              >
                 <span>Learn More</span>
               </button>
             </div>

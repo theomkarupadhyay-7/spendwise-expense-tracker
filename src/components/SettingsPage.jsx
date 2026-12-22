@@ -115,7 +115,8 @@ function SettingsPage({ theme, onToggleTheme }) {
       </div>
 
       <footer className="settings-footer">
-        &copy; SpendWise 2026. All rights reserved. Pune, India.
+        &copy; SpendWise Project 2026.
+        <br /> Pune, India.
       </footer>
     </main>
   );

@@ -218,7 +218,9 @@ function App() {
           <div className="page-header">
             <div>
               <h1 className="page-title">Overview</h1>
-              <p className="page-subtitle">Here's your financial summary for this month.</p>
+              <p className="page-subtitle">
+                Here's your financial summary for {new Date().toLocaleString('en-US', { month: 'long' } )}.
+              </p>
             </div>
             <div className="page-header-actions">
               <button className="btn-add-balance" type="button" onClick={() => setIsBalanceModalOpen(true)}>

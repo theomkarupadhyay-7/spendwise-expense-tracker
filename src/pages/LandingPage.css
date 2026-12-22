@@ -6,6 +6,15 @@
     radial-gradient(circle at 82% 18%, rgba(37, 99, 235, 0.1), transparent 42%),
     radial-gradient(circle at 18% 82%, rgba(59, 130, 246, 0.06), transparent 44%);
   color: #f8fafc;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.landing-page.landing-light {
+  background-color: #f7f9fb;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(0, 82, 255, 0.12), transparent 44%),
+    radial-gradient(circle at 18% 82%, rgba(59, 130, 246, 0.09), transparent 46%);
+  color: #0f172a;
 }
 
 .landing-hero-section {
@@ -52,6 +61,27 @@
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.02em;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+}
+
+.landing-theme-switch {
+  cursor: pointer;
+}
+
+.landing-theme-switch:hover {
+  transform: translateY(-1px) scale(1.03);
+  border-color: rgba(96, 165, 250, 0.65);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+}
+
+.landing-theme-switch:active {
+  transform: scale(0.97);
+}
+
+.landing-light .landing-badge {
+  background-color: #dde1ff;
+  border-color: rgba(0, 82, 255, 0.25);
+  color: #0038b6;
 }
 
 .landing-title {
@@ -60,6 +90,11 @@
   line-height: 1.08;
   letter-spacing: -0.03em;
   color: #f8fafc;
+  transition: color 0.35s ease;
+}
+
+.landing-light .landing-title {
+  color: #0f172a;
 }
 
 .landing-rotate-wrap {
@@ -76,6 +111,11 @@
   font-size: clamp(1.6rem, 3.3vw, 2.75rem);
   font-weight: 500;
   letter-spacing: -0.02em;
+  transition: color 0.35s ease;
+}
+
+.landing-light .landing-rotate-pill {
+  color: #0052ff;
 }
 
 .landing-subtitle {
@@ -83,6 +123,11 @@
   font-size: clamp(1rem, 1.35vw, 1.15rem);
   color: #cbd5e1;
   line-height: 1.65;
+  transition: color 0.35s ease;
+}
+
+.landing-light .landing-subtitle {
+  color: #475569;
 }
 
 .landing-actions {
@@ -163,6 +208,15 @@
   box-shadow:
     0 24px 50px -14px rgba(2, 6, 23, 0.72),
     0 8px 20px -8px rgba(15, 23, 42, 0.45);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+}
+
+.landing-light .landing-float-frame {
+  border-color: rgba(15, 23, 42, 0.1);
+  background-color: #ffffff;
+  box-shadow:
+    0 24px 50px -16px rgba(15, 23, 42, 0.18),
+    0 8px 20px -8px rgba(15, 23, 42, 0.08);
 }
 
 .landing-float-img {
