@@ -40,6 +40,7 @@ function App() {
   const [isPremiumModalOpen, setIsPremiumModalOpen] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [user, setUser] = useState(null);
+  const [showLoggedOut, setShowLoggedOut] = useState(false);
   const [expenses, setExpenses] = useState(() => {
     const savedExpenses = localStorage.getItem('spendwise-expenses');
 
@@ -151,6 +152,10 @@ function App() {
       await supabase.auth.signOut();
     }
     setUser(null);
+    setShowLoggedOut(true);
+    setTimeout(() => {
+      setShowLoggedOut(false);
+    }, 1400);
   };
 
   const handleAddExpense = (newExpense) => {
@@ -267,7 +272,7 @@ function App() {
             onResetTrendData={handleResetTrendData}
           />
         ) : activeTab === 'profile' ? (
-          <ProfilePage user={user} onSignOut={handleSignOut} />
+          <ProfilePage user={user} showLoggedOut={showLoggedOut} onSignOut={handleSignOut} />
         ) : activeTab === 'settings' ? (
           <SettingsPage
             theme={theme}

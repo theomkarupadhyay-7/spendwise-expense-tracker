@@ -19,8 +19,17 @@ function AuthPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [successTitle, setSuccessTitle] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+
+  useEffect(() => {
+    if (!successTitle) return;
+    const timerId = setTimeout(() => {
+      navigate('/home');
+    }, 1400);
+    return () => clearTimeout(timerId);
+  }, [successTitle, navigate]);
 
   useEffect(() => {
     if (!isSupabaseConfigured || !supabase) return;
@@ -67,7 +76,7 @@ function AuthPage() {
         if (error) {
           setErrorMessage(error.message);
         } else {
-          navigate('/home');
+          setSuccessTitle('Login Successful');
         }
       } else if (mode === 'register') {
         const { data, error } = await supabase.auth.signUp({
@@ -83,10 +92,10 @@ function AuthPage() {
         if (error) {
           setErrorMessage(error.message);
         } else if (data.session) {
-          navigate('/home');
+          setSuccessTitle('Registered Successfully');
         } else {
           setSuccessMessage(
-            'Account created! Please check your email to confirm your address before signing in.'
+            'Registered Successfully! Please check your email to confirm your address before signing in.'
           );
         }
       } else if (mode === 'forgot') {
@@ -146,6 +155,21 @@ function AuthPage() {
     forgot: 'Send Reset Link',
     recovery: 'Update Password',
   };
+
+  if (successTitle) {
+    return (
+      <div className="auth-page">
+        <div className="auth-success-plain" role="status" aria-live="polite">
+          <div className="auth-success-tick-stage">
+            <div className="auth-success-tick-circle">
+              <span className="material-symbols-outlined">check</span>
+            </div>
+          </div>
+          <h1 className="auth-success-title">{successTitle}</h1>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="auth-page">

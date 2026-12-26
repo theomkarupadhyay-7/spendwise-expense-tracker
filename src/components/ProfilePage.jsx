@@ -1,7 +1,20 @@
 import { useNavigate } from 'react-router-dom';
 
-function ProfilePage({ user, onSignOut }) {
+function ProfilePage({ user, showLoggedOut = false, onSignOut }) {
   const navigate = useNavigate();
+
+  if (showLoggedOut) {
+    return (
+      <main className="dashboard-canvas profile-page">
+        <section className="profile-status-plain" role="status" aria-live="polite">
+          <div className="profile-status-tick-circle">
+            <span className="material-symbols-outlined">check</span>
+          </div>
+          <h1 className="profile-status-title">Logged Out</h1>
+        </section>
+      </main>
+    );
+  }
 
   if (user) {
     const displayName = user.user_metadata?.full_name || user.email || 'SpendWise User';
