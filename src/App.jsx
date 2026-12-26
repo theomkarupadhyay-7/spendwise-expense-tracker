@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import MetricCard from './components/MetricCard';
@@ -15,6 +16,13 @@ import PremiumModal from './components/PremiumModal';
 import { metricsData } from './data/mockData';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 import './App.css';
+
+function getTimeGreeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return 'Good morning';
+  if (hour < 17) return 'Good afternoon';
+  return 'Good evening';
+}
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -87,6 +95,56 @@ function App() {
 
     return () => subscription.unsubscribe();
   }, []);
+
+  const handleToggleTheme = (event) => {
+    const nextTheme = theme === 'light' ? 'dark' : 'light';
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!document.startViewTransition || prefersReducedMotion) {
+      setTheme(nextTheme);
+      return;
+    }
+
+    let x = window.innerWidth / 2;
+    let y = window.innerHeight / 2;
+
+    if (event?.clientX || event?.clientY) {
+      x = event.clientX;
+      y = event.clientY;
+    } else if (event?.currentTarget) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    }
+
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(() => {
+      document.documentElement.dataset.theme = nextTheme;
+      flushSync(() => {
+        setTheme(nextTheme);
+      });
+    });
+
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 500,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      );
+    });
+  };
 
   const handleSignOut = async () => {
     if (supabase) {
@@ -168,6 +226,8 @@ function App() {
 
   console.log('Current expenses:', expenses);
 
+  const displayName = user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'User';
+
   return (
     <div className="app-layout">
       {/* Navigation Sidebar */}
@@ -187,7 +247,7 @@ function App() {
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
           theme={theme}
-          onToggleTheme={() => setTheme((currentTheme) => currentTheme === 'light' ? 'dark' : 'light')}
+          onToggleTheme={handleToggleTheme}
           onToggleMobileSidebar={() => setIsMobileSidebarOpen(true)}
           user={user}
         />
@@ -211,13 +271,13 @@ function App() {
         ) : activeTab === 'settings' ? (
           <SettingsPage
             theme={theme}
-            onToggleTheme={() => setTheme((currentTheme) => currentTheme === 'light' ? 'dark' : 'light')}
+            onToggleTheme={handleToggleTheme}
           />
         ) : <main className="dashboard-canvas">
           {/* Header Greeting */}
           <div className="page-header">
             <div>
-              <h1 className="page-title">Overview</h1>
+              <h1 className="page-title">{getTimeGreeting()}, {displayName}</h1>
               <p className="page-subtitle">
                 Here's your financial summary for {new Date().toLocaleString('en-US', { month: 'long' } )}.
               </p>
