@@ -100,13 +100,6 @@ function RecentExpenses({ searchTerm = '', expenses = [], isDataCleared = false,
           <div className="no-expenses">No transactions found</div>
         )}
       </div>
-
-      <div className="card-footer">
-        <button className="btn-export-csv">
-          <span className="material-symbols-outlined text-sm">download</span>
-          <span>Export CSV</span>
-        </button>
-      </div>
     </div>
   );
 }
