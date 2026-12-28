@@ -22,6 +22,24 @@ function AuthPage() {
   const [successTitle, setSuccessTitle] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  const [hasPasswordError, setHasPasswordError] = useState(false);
+  const [isShakingPassword, setIsShakingPassword] = useState(false);
+
+  const triggerPasswordError = () => {
+    setHasPasswordError(true);
+    setIsShakingPassword(false);
+    requestAnimationFrame(() => {
+      setIsShakingPassword(true);
+    });
+  };
+
+  useEffect(() => {
+    if (!isShakingPassword) return;
+    const timerId = setTimeout(() => {
+      setIsShakingPassword(false);
+    }, 380);
+    return () => clearTimeout(timerId);
+  }, [isShakingPassword]);
 
   useEffect(() => {
     if (!successTitle) return;
@@ -51,12 +69,15 @@ function AuthPage() {
     setSearchParams({ mode: nextMode });
     setErrorMessage('');
     setSuccessMessage('');
+    setHasPasswordError(false);
+    setIsShakingPassword(false);
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setErrorMessage('');
     setSuccessMessage('');
+    setHasPasswordError(false);
 
     if (!isSupabaseConfigured || !supabase) {
       setErrorMessage(
@@ -75,6 +96,7 @@ function AuthPage() {
 
         if (error) {
           setErrorMessage(error.message);
+          triggerPasswordError();
         } else {
           setSuccessTitle('Login Successful');
         }
@@ -105,6 +127,7 @@ function AuthPage() {
 
         if (error) {
           setErrorMessage(error.message);
+          triggerPasswordError();
         } else {
           setSuccessMessage(
             'Password reset link sent! Check your email inbox and click the link to set a new password.'
@@ -113,6 +136,7 @@ function AuthPage() {
       } else if (mode === 'recovery') {
         if (password !== confirmPassword) {
           setErrorMessage('Passwords do not match.');
+          triggerPasswordError();
           setLoading(false);
           return;
         }
@@ -123,6 +147,7 @@ function AuthPage() {
 
         if (error) {
           setErrorMessage(error.message);
+          triggerPasswordError();
         } else {
           setSuccessMessage('Password updated successfully! Redirecting to dashboard...');
           setTimeout(() => navigate('/home'), 1200);
@@ -143,8 +168,8 @@ function AuthPage() {
   };
 
   const subtitleByMode = {
-    login: 'Sign in to sync and track your expenses across devices.',
-    register: 'Start tracking your spending, balance, and goals accurately.',
+    login: '',
+    register: '',
     forgot: 'Enter your account email and we will send you a password recovery link.',
     recovery: 'Choose a strong new password for your SpendWise account.',
   };
@@ -176,7 +201,7 @@ function AuthPage() {
       <div className="auth-card">
         <button type="button" className="auth-back-btn" onClick={() => navigate('/home')}>
           <span className="material-symbols-outlined">arrow_back</span>
-          <span>Back to Dashboard</span>
+          <span></span>
         </button>
 
         <div className="auth-brand">
@@ -279,14 +304,18 @@ function AuthPage() {
                   </button>
                 )}
               </div>
-              <div className="auth-password-wrap">
+              <div className={`auth-password-wrap ${isShakingPassword ? 'auth-input-shake' : ''}`}>
                 <input
                   id="auth-password"
                   type={showPassword ? 'text' : 'password'}
+                  className={hasPasswordError ? 'auth-input-error' : ''}
                   placeholder="Minimum 6 characters"
                   minLength={6}
                   value={password}
-                  onChange={(event) => setPassword(event.target.value)}
+                  onChange={(event) => {
+                    setPassword(event.target.value);
+                    if (hasPasswordError) setHasPasswordError(false);
+                  }}
                   required
                 />
                 <button
