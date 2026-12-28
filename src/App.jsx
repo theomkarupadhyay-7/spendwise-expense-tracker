@@ -221,8 +221,6 @@ function App() {
       return {
         ...metric,
         value: `₹${currentBalance.toFixed(2)}`,
-        actionLabel: 'Add Balance',
-        onAction: () => setIsBalanceModalOpen(true),
       };
     }
 

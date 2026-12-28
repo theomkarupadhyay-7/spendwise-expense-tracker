@@ -21,10 +21,20 @@ function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile, onOpenP
       <aside className={`sidebar ${isOpenMobile ? 'mobile-open' : ''}`}>
         {/* Brand Header */}
         <div className="sidebar-brand">
-          <span className="material-symbols-outlined icon-fill brand-icon">
-            account_balance_wallet
-          </span>
-          <span className="brand-title">SpendWise</span>
+          <button
+            type="button"
+            className="sidebar-brand-btn"
+            onClick={() => {
+              setActiveTab('dashboard');
+              onCloseMobile();
+            }}
+            aria-label="Go to Dashboard"
+          >
+            <span className="material-symbols-outlined icon-fill brand-icon">
+              account_balance_wallet
+            </span>
+            <span className="brand-title">SpendWise</span>
+          </button>
           {/* Mobile close button */}
           <button className="mobile-close-btn" onClick={onCloseMobile} aria-label="Close sidebar">
             <span className="material-symbols-outlined">close</span>

@@ -40,17 +40,33 @@
   align-items: center;
   gap: var(--spacing-sm);
   padding: 0 var(--spacing-sm);
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-md);
   color: var(--color-primary-fixed);
 }
 
+.sidebar-brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.sidebar-brand-btn:hover {
+  opacity: 0.85;
+}
+
 .brand-icon {
-  font-size: 28px;
+  font-size: 24px;
   color: var(--color-primary-fixed);
 }
 
 .brand-title {
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -67,7 +83,7 @@
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
+  gap: 6px;
   flex: 1;
 }
 
@@ -75,17 +91,21 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
-  padding: 12px 16px;
+  padding: 10px 14px;
   border-radius: var(--radius-md);
   color: #9aa3b2;
   background: transparent;
   border: none;
   border-left: 4px solid transparent;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   text-align: left;
   transition: all 0.2s ease;
+}
+
+.nav-link .material-symbols-outlined {
+  font-size: 20px;
 }
 
 .nav-link:hover {
@@ -452,14 +472,14 @@
   background-color: var(--color-surface-lowest);
   color: var(--color-primary-container);
   border: 1px solid var(--color-primary-container);
-  padding: 12px 16px;
+  padding: 9px 14px;
   border-radius: var(--radius-md);
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 400;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-xs);
+  gap: 6px;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.1s ease;
 }
@@ -475,6 +495,15 @@
 .page-add-expense {
   width: auto;
   flex-shrink: 0;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #e2e8f0;
+}
+
+.btn-add-balance .material-symbols-outlined,
+.page-add-expense .material-symbols-outlined {
+  font-size: 18px;
 }
 
 .page-title {
@@ -2139,7 +2168,11 @@
   font-size: 20px;
 }
 
-:root[data-theme='dark'] .btn-add-balance,
+:root[data-theme='dark'] .btn-add-balance {
+  color: #e2e8f0;
+  border-color: var(--color-outline-variant);
+}
+
 :root[data-theme='dark'] .metric-action-btn,
 :root[data-theme='dark'] .balance-mode-tab.active,
 :root[data-theme='dark'] .quick-amount-chip:hover,
