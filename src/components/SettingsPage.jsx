@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
-function SettingsPage({ theme, onToggleTheme }) {
+function SettingsPage({ theme, onToggleTheme, onOpenPremiumModal }) {
   const [currency, setCurrency] = useState('INR');
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
 
@@ -8,7 +8,7 @@ function SettingsPage({ theme, onToggleTheme }) {
     <main className="dashboard-canvas settings-page">
       <div className="page-header">
         <h1 className="page-title">Settings</h1>
-        <p className="page-subtitle">Modify your settings here.</p>
+        <p className="page-subtitle"></p>
       </div>
 
       <div className="settings-layout">
@@ -110,6 +110,14 @@ function SettingsPage({ theme, onToggleTheme }) {
                 <span>Expense tracking made simple. Version 1.0.0</span>
               </span>
             </div>
+            <button className="settings-link" type="button" onClick={onOpenPremiumModal}>
+              <span className="material-symbols-outlined icon-fill">workspace_premium</span>
+              <span className="setting-copy">
+                <strong>SpendWise Premium</strong>
+                <span>Explore upcoming pro features and plans.</span>
+              </span>
+              <span className="material-symbols-outlined settings-link-arrow">chevron_right</span>
+            </button>
           </div>
         </section>
       </div>
@@ -117,6 +125,16 @@ function SettingsPage({ theme, onToggleTheme }) {
       <footer className="settings-footer">
         &copy; SpendWise Project 2026.
         <br /> Pune, India.
+         <br /> 
+         <br />
+         <br />
+         <br />
+         <br />
+         <br />
+         <br />
+         <br />
+         <br />
+        <p><i>All work and no play makes Omkar a dull boy</i></p>
       </footer>
     </main>
   );

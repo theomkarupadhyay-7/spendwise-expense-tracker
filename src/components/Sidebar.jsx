@@ -1,4 +1,4 @@
-function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile, onOpenPremiumModal, user }) {
+function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile, user }) {
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
     { id: 'expenses', label: 'Expenses', icon: 'payments' },
@@ -67,28 +67,8 @@ function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile, onOpenP
           })}
         </nav>
 
-        {/* Footer Section: Add Expense Button & Profile */}
+        {/* Footer Section: Profile */}
         <div className="sidebar-footer">
-          <div className="premium-card">
-            <div className="premium-card-icon">
-              <span className="material-symbols-outlined icon-fill">workspace_premium</span>
-            </div>
-            <div className="premium-card-copy">
-              <strong>Get SpendWise Premium</strong>
-              <span>Unlock premium features</span>
-            </div>
-            <button
-              className="premium-cta"
-              type="button"
-              onClick={() => {
-                onOpenPremiumModal?.();
-                onCloseMobile();
-              }}
-            >
-              Buy Now
-            </button>
-          </div>
-
           <button
             type="button"
             className={`user-profile user-profile-btn ${activeTab === 'profile' ? 'active' : ''}`}

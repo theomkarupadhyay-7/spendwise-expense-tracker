@@ -240,7 +240,6 @@ function App() {
         setActiveTab={setActiveTab}
         isOpenMobile={isMobileSidebarOpen}
         onCloseMobile={() => setIsMobileSidebarOpen(false)}
-        onOpenPremiumModal={() => setIsPremiumModalOpen(true)}
         user={user}
       />
 
@@ -278,6 +277,7 @@ function App() {
           <SettingsPage
             theme={theme}
             onToggleTheme={handleToggleTheme}
+            onOpenPremiumModal={() => setIsPremiumModalOpen(true)}
           />
         ) : <main className="dashboard-canvas">
           {/* Header Greeting */}
