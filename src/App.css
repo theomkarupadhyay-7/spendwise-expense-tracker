@@ -2611,6 +2611,11 @@
   color: #ffffff;
 }
 
+.cd-delete-pill:hover {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
 .cd-records-list {
   padding: var(--spacing-sm);
   display: flex;

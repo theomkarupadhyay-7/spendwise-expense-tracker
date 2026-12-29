@@ -83,12 +83,6 @@ function CreditDebitPage() {
       key={entry.id}
       className={`cd-record-item ${entry.settled ? 'settled' : ''}`}
     >
-      <div className={`expense-icon-badge ${entry.type === 'lent' ? 'cd-lent-badge' : 'bg-error-container text-error'}`}>
-        <span className="material-symbols-outlined">
-          {entry.type === 'lent' ? 'arrow_upward' : 'arrow_downward'}
-        </span>
-      </div>
-
       <div className="expense-details">
         <div className="expense-name">
           {entry.person}{' '}
@@ -106,23 +100,17 @@ function CreditDebitPage() {
         <div className="cd-record-actions">
           <button
             type="button"
-            className="cd-icon-action"
-            title={entry.settled ? 'Mark as pending' : 'Mark as settled'}
-            aria-label={entry.settled ? 'Mark as pending' : 'Mark as settled'}
+            className="cd-filter-pill"
             onClick={() => toggleSettled(entry.id)}
           >
-            <span className="material-symbols-outlined">
-              {entry.settled ? 'undo' : 'check_circle'}
-            </span>
+            {entry.settled ? 'Undo' : 'Settle'}
           </button>
           <button
             type="button"
-            className="cd-icon-action delete"
-            title="Delete record"
-            aria-label="Delete record"
+            className="cd-filter-pill cd-delete-pill"
             onClick={() => deleteEntry(entry.id)}
           >
-            <span className="material-symbols-outlined">delete</span>
+            Delete
           </button>
         </div>
       </div>
@@ -142,9 +130,6 @@ function CreditDebitPage() {
         <div className="metric-card">
           <div className="metric-header">
             <h3 className="metric-title">Money Lent</h3>
-            <div className="metric-icon-badge cd-lent-badge">
-              <span className="material-symbols-outlined">arrow_upward</span>
-            </div>
           </div>
           <div className="metric-value">{formatCurrency(totalLent)}</div>
           <div className="metric-footer">
@@ -155,9 +140,6 @@ function CreditDebitPage() {
         <div className="metric-card">
           <div className="metric-header">
             <h3 className="metric-title">Money Borrowed</h3>
-            <div className="metric-icon-badge bg-error-container text-error">
-              <span className="material-symbols-outlined">arrow_downward</span>
-            </div>
           </div>
           <div className="metric-value">{formatCurrency(totalBorrowed)}</div>
           <div className="metric-footer">
@@ -168,9 +150,6 @@ function CreditDebitPage() {
         <div className="metric-card">
           <div className="metric-header">
             <h3 className="metric-title">Net Balance</h3>
-            <div className="metric-icon-badge bg-primary-fixed text-primary-container">
-              <span className="material-symbols-outlined">swap_horiz</span>
-            </div>
           </div>
           <div className="metric-value">
             {netBalance < 0 ? `-${formatCurrency(Math.abs(netBalance))}` : formatCurrency(netBalance)}
@@ -194,8 +173,7 @@ function CreditDebitPage() {
               className={`cd-type-tab ${type === 'lent' ? 'active lent' : ''}`}
               onClick={() => setType('lent')}
             >
-              <span className="material-symbols-outlined">arrow_upward</span>
-              <span>I Lent (Credit)</span>
+              <span>Lent (Credit)</span>
             </button>
             <button
               type="button"
@@ -204,8 +182,7 @@ function CreditDebitPage() {
               className={`cd-type-tab ${type === 'borrowed' ? 'active borrowed' : ''}`}
               onClick={() => setType('borrowed')}
             >
-              <span className="material-symbols-outlined">arrow_downward</span>
-              <span>I Borrowed (Debit)</span>
+              <span>Borrowed (Debit)</span>
             </button>
           </div>
         </div>
@@ -264,7 +241,6 @@ function CreditDebitPage() {
           </div>
 
           <button type="submit" className="btn-primary cd-submit-btn">
-            <span className="material-symbols-outlined">add</span>
             <span>{type === 'lent' ? 'Save Lent' : 'Save Borrowed'}</span>
           </button>
         </form>
@@ -282,7 +258,6 @@ function CreditDebitPage() {
               lentEntries.map(renderRecordItem)
             ) : (
               <div className="month-empty-state">
-                <span className="material-symbols-outlined">arrow_upward</span>
                 <strong>No lent records</strong>
                 <span>Money you gave to others will appear here.</span>
               </div>
@@ -301,7 +276,6 @@ function CreditDebitPage() {
               borrowedEntries.map(renderRecordItem)
             ) : (
               <div className="month-empty-state">
-                <span className="material-symbols-outlined">arrow_downward</span>
                 <strong>No borrowed records</strong>
                 <span>Money you owe to others will appear here.</span>
               </div>
