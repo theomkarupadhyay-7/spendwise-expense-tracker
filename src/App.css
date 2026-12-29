@@ -26,13 +26,13 @@
   position: fixed;
   left: 0;
   top: 0;
-  background-color: var(--color-inverse-surface);
+  background-color: var(--color-sidebar-bg);
   border-right: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
   padding: var(--spacing-md) var(--spacing-sm);
   z-index: 40;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, background-color 0.25s ease;
 }
 
 .sidebar-brand {
@@ -873,8 +873,9 @@
 /* KPI Cards Grid */
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--spacing-md);
+  align-items: stretch;
 }
 
 .metric-card {
@@ -885,6 +886,7 @@
   box-shadow: var(--shadow-level1);
   display: flex;
   flex-direction: column;
+  height: 100%;
 }
 
 .metric-header {
@@ -1009,12 +1011,13 @@
 /* Dashboard Content Grid (Charts & Activity) */
 .content-grid {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--spacing-md);
   align-items: stretch;
 }
 
 .charts-column {
+  grid-column: span 2;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
@@ -2264,6 +2267,10 @@
   .content-grid {
     grid-template-columns: 1fr;
   }
+
+  .charts-column {
+    grid-column: span 1;
+  }
 }
 
 @media (max-width: 640px) {
@@ -2347,6 +2354,82 @@
   .payment-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+:root:not([data-theme='dark']) .sidebar {
+  border-right-color: var(--color-outline-variant);
+}
+
+:root:not([data-theme='dark']) .sidebar-brand,
+:root:not([data-theme='dark']) .brand-icon {
+  color: var(--color-primary);
+}
+
+:root:not([data-theme='dark']) .brand-title {
+  color: #0f172a;
+}
+
+:root:not([data-theme='dark']) .mobile-close-btn {
+  color: #0f172a;
+}
+
+:root:not([data-theme='dark']) .nav-link {
+  color: #475569;
+}
+
+:root:not([data-theme='dark']) .nav-link:hover {
+  color: #0f172a;
+  background-color: rgba(15, 23, 42, 0.06);
+}
+
+:root:not([data-theme='dark']) .nav-link.active {
+  background-color: #c5d3f8;
+  color: #002d9c;
+  border-left-color: var(--color-primary-container);
+}
+
+:root:not([data-theme='dark']) .premium-card {
+  background: linear-gradient(135deg, rgba(0, 82, 255, 0.09), rgba(99, 102, 241, 0.12));
+  border-color: rgba(0, 82, 255, 0.22);
+}
+
+:root:not([data-theme='dark']) .premium-card-icon {
+  color: var(--color-primary-container);
+}
+
+:root:not([data-theme='dark']) .premium-card-copy strong {
+  color: #0f172a;
+}
+
+:root:not([data-theme='dark']) .premium-card-copy span {
+  color: #475569;
+}
+
+:root:not([data-theme='dark']) .user-profile {
+  border-top-color: var(--color-outline-variant);
+}
+
+:root:not([data-theme='dark']) .user-profile-btn:hover,
+:root:not([data-theme='dark']) .user-profile-btn.active {
+  background-color: rgba(15, 23, 42, 0.06);
+}
+
+:root:not([data-theme='dark']) .user-name {
+  color: #0f172a;
+}
+
+:root:not([data-theme='dark']) .user-plan {
+  color: #475569;
+}
+
+:root:not([data-theme='dark']) .user-avatar-fallback {
+  background-color: rgba(15, 23, 42, 0.1);
+  color: #334155;
+}
+
+:root:not([data-theme='dark']) .user-avatar-fallback.signed-in {
+  background-color: var(--color-primary-container);
+  color: #ffffff;
 }
 
 .company-logo {
