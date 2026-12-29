@@ -1,5 +1,6 @@
 import SpendingByCategory from './SpendingByCategory';
 import SpendingTrend from './SpendingTrend';
+import SpendingLineChart from './SpendingLineChart';
 
 function AnalyticsPage({
   expenses = [],
@@ -58,6 +59,11 @@ function AnalyticsPage({
           onResetData={onResetTrendData}
         />
       </div>
+
+      <SpendingLineChart
+        expenses={expenses}
+        isDataCleared={isTrendCleared}
+      />
     </main>
   );
 }

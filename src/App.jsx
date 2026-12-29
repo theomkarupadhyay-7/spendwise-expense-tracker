@@ -11,6 +11,7 @@ import ExpensesPage from './components/ExpensesPage';
 import SettingsPage from './components/SettingsPage';
 import InvestmentPage from './components/InvestmentPage';
 import AnalyticsPage from './components/AnalyticsPage';
+import CreditDebitPage from './components/CreditDebitPage';
 import ProfilePage from './components/ProfilePage';
 import PremiumModal from './components/PremiumModal';
 import { metricsData } from './data/mockData';
@@ -269,6 +270,8 @@ function App() {
             isRecentCleared={isRecentCleared}
             onResetTrendData={handleResetTrendData}
           />
+        ) : activeTab === 'credit_debit' ? (
+          <CreditDebitPage />
         ) : activeTab === 'profile' ? (
           <ProfilePage user={user} showLoggedOut={showLoggedOut} onSignOut={handleSignOut} />
         ) : activeTab === 'settings' ? (

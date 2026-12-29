@@ -4,6 +4,7 @@ function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile, onOpenP
     { id: 'expenses', label: 'Expenses', icon: 'payments' },
     { id: 'investments', label: 'Investments', icon: 'show_chart' },
     { id: 'analytics', label: 'Analytics', icon: 'insights' },
+    { id: 'credit_debit', label: 'Credit / Debit', icon: 'swap_horiz' },
     { id: 'settings', label: 'Settings', icon: 'settings' },
   ];
 
