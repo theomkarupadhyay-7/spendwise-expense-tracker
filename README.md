@@ -145,14 +145,6 @@ spendwise-expense-tracker/
 └── vite.config.js
 ```
 
-## Data & Authentication Notes
-
-- Expense entries, balance, theme, and selected dashboard state are currently stored in the browser using `localStorage`.
-- Supabase is currently wired for authentication and session handling.
-- The current implementation does not sync expense and balance records to a Supabase database. Browser-local data should not be assumed to follow an account across devices.
-- The dashboard includes sample/illustrative data for some widgets and historical chart values.
-- The Premium dialog is a feature preview; its payment gateway is not yet implemented.
-- Investment information links to external destinations; the app does not execute trades or provide brokerage services.
 
 ## Deployment
 
