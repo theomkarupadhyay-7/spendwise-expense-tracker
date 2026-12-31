@@ -1343,6 +1343,20 @@
 }
 
 /* Analytics Line Graph */
+.chartjs-donut-wrapper {
+  width: 156px;
+  height: 156px;
+  flex-shrink: 0;
+}
+
+.chartjs-donut-wrapper .donut-center {
+  pointer-events: none;
+}
+
+.chartjs-line-wrapper {
+  height: 260px;
+}
+
 .line-chart-caption {
   font-size: 12px;
   font-weight: 600;

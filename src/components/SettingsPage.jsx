@@ -137,7 +137,11 @@ function SettingsPage({ theme, onToggleTheme, onOpenPremiumModal }) {
         <p><i>All work and no play makes Omkar a dull boy</i></p>
       </footer>
     </main>
+
   );
 }
 
 export default SettingsPage;
+//  future upadtes sidebar minimization
+// emi opt 
+// chart js

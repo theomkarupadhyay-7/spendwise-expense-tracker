@@ -1,13 +1,19 @@
+import { ArcElement, Chart as ChartJS, Legend, Tooltip } from 'chart.js';
+import { Doughnut } from 'react-chartjs-2';
 import { categoryBreakdownData } from '../data/mockData';
 
+ChartJS.register(ArcElement, Tooltip, Legend);
+
 const CATEGORY_COLORS = [
-  'var(--color-primary-container)',
-  'var(--color-primary-fixed-dim)',
-  'var(--color-tertiary-container)',
-  'var(--color-error)',
-  'var(--color-secondary)',
-  '#10b981',
+  '#0052FF',
+  '#60A5FA',
+  '#3F4F65',
+  '#EF4444',
+  '#565E74',
+  '#10B981',
 ];
+
+const MOCK_CATEGORY_COLORS = ['#0052FF', '#60A5FA', '#57677E', '#94A3B8'];
 
 const formatLabel = (category) =>
   category
@@ -33,26 +39,50 @@ function SpendingByCategory({ expenses = [], isDataCleared = false }) {
       .sort(([, a], [, b]) => b - a)
       .map(([category, value], index) => ({
         label: formatLabel(category),
+        rawAmount: value,
         percentage: totalAmount > 0 ? Math.round((value / totalAmount) * 100) : 0,
         value: `₹${value.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
         color: CATEGORY_COLORS[index % CATEGORY_COLORS.length],
       }));
   } else if (!isDataCleared) {
     totalAmount = 3240.5;
-    categories = categoryBreakdownData;
+    categories = categoryBreakdownData.map((cat, index) => ({
+      ...cat,
+      rawAmount: Number(cat.value.replace(/[₹,]/g, '')) || 0,
+      color: MOCK_CATEGORY_COLORS[index % MOCK_CATEGORY_COLORS.length],
+    }));
   }
 
-  const donutGradient = categories.reduce(
-    (acc, cat) => {
-      const start = acc.offset;
-      const end = start + cat.percentage;
-      return {
-        offset: end,
-        segments: [...acc.segments, `${cat.color} ${start}% ${end}%`],
-      };
+  const chartData = {
+    labels: categories.map((cat) => cat.label),
+    datasets: [
+      {
+        data: categories.map((cat) => cat.rawAmount),
+        backgroundColor: categories.map((cat) => cat.color),
+        borderWidth: 0,
+        hoverOffset: 6,
+      },
+    ],
+  };
+
+  const chartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '70%',
+    plugins: {
+      legend: {
+        display: false,
+      },
+      tooltip: {
+        callbacks: {
+          label: (context) => {
+            const cat = categories[context.dataIndex];
+            return ` ${cat.label}: ${cat.value} (${cat.percentage}%)`;
+          },
+        },
+      },
     },
-    { offset: 0, segments: [] }
-  ).segments;
+  };
 
   return (
     <div className="chart-card">
@@ -62,16 +92,8 @@ function SpendingByCategory({ expenses = [], isDataCleared = false }) {
 
       {categories.length > 0 ? (
         <div className="donut-content">
-          {/* Responsive Donut Chart Visual */}
-          <div className="donut-chart-wrapper">
-            <div
-              className="donut-ring-dynamic"
-              style={{
-                background: `conic-gradient(${donutGradient.join(', ')})`,
-              }}
-            >
-              <div className="donut-inner-cutout" />
-            </div>
+          <div className="donut-chart-wrapper chartjs-donut-wrapper">
+            <Doughnut data={chartData} options={chartOptions} />
             <div className="donut-center">
               <span className="donut-center-label">Total</span>
               <span className="donut-center-value">
@@ -80,7 +102,6 @@ function SpendingByCategory({ expenses = [], isDataCleared = false }) {
             </div>
           </div>
 
-          {/* Category Legend */}
           <div className="category-legend">
             {categories.map((cat, idx) => (
               <div key={idx} className="legend-item">
