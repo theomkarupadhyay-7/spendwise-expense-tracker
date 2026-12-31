@@ -1,41 +1,45 @@
 # SpendWise — Personal Finance & Expense Tracker
 
-SpendWise is a responsive personal finance dashboard built with React and Vite. It brings everyday expense logging, balance tracking, spending insights, and investment discovery into one interface.
+SpendWise is a responsive personal finance dashboard built with React and Vite. It brings everyday expense tracking, balance management, financial analytics, and investment discovery into one interface.
 
-**Live demo:** [spendwise-expense-tracker-rouge.vercel.app](https://spendwise-expense-tracker-rouge.vercel.app/)  
-**Repository:** [theomkarupadhyay-7/spendwise-expense-tracker](https://github.com/theomkarupadhyay-7/spendwise-expense-tracker)
+**Live Demo:** [spendwise-expense-tracker-rouge.vercel.app](https://spendwise-expense-tracker-rouge.vercel.app/)  
+**Repository:** [GitHub](https://github.com/theomkarupadhyay-7/spendwise-expense-tracker)
 
 ---
 
 ## Overview
 
-SpendWise is designed to make day-to-day money management easier through a clean dashboard and focused financial views. The application includes a public landing page, an expense dashboard, authentication screens, and dedicated sections for expenses, analytics, investments, profile, and settings.
+SpendWise is designed to simplify everyday money management through a clean dashboard and dedicated financial tools. It includes expense tracking, analytics, credit and lent management, authentication, investments, and customizable preferences.
 
 ## Features
 
 ### Dashboard
-- View total balance, spending, and transaction-count summary cards.
-- Add funds or set the current balance with a balance preview.
-- Add expenses with an amount, description, category, date, and payment method.
-- Review recent transactions and search them by description or category.
-- View a monthly spending trend.
-- Clear dashboard sample data or reset locally stored expense data.
+- View total balance, spending, and transaction summaries.
+- Add funds and manage current balance.
+- Record expenses with amount, category, date, description, and payment method.
+- Search and review recent transactions.
+- Monitor monthly spending trends.
 
 ### Analytics
-- Visualize spending by category with a dynamic donut chart.
-- Review monthly spending trends.
-- Charts use entered expense data where available; some historical/sample chart values are illustrative.
+- Visualize spending patterns through interactive charts.
+- View category-wise expense distribution.
+- Analyze monthly spending trends using Chart.js.
+
+### Credit & Lent Management
+- Keep debit and credit card records organized in one place.
+- Manage credit and lent-related financial records.
+- Keep track of relevant balances and outstanding amounts.
 
 ### Investments
-- Explore the investment information and company links presented in the Investments section.
-- View the available investment options and follow external links for further information.
+- Explore investment information and available options.
+- Access external company and investment resources.
 
-### Account and preferences
-- Supabase authentication flows for registration, login, sign-out, password reset, and password recovery.
-- Profile view for signed-in and guest users.
+### Account & Preferences
+- Supabase authentication for registration, login, and password recovery.
+- Profile management for signed-in and guest users.
 - Light and dark themes.
-- Currency selection in settings (INR, USD, and EUR).
-- Responsive sidebar navigation for smaller screens.
+- Currency selection (INR, USD, and EUR).
+- Responsive navigation for different screen sizes.
 
 ---
 
@@ -43,40 +47,46 @@ SpendWise is designed to make day-to-day money management easier through a clean
 
 | Area | Technology |
 | --- | --- |
-| UI | React  |
-| Build tool & dev server | Vite 8 |
-| Language | JavaScript (ES modules) |
+| UI | React 19 |
+| Build Tool | Vite 8 |
+| Language | JavaScript (ES Modules) |
 | Routing | React Router 7 |
 | Styling | Vanilla CSS |
 | Authentication | Supabase Auth |
-| Backend client | Supabase JavaScript client |
+| Backend Client | Supabase JavaScript Client |
+| Data Visualization | Chart.js |
 | Animation | Motion |
-| Code quality | ESLint |
+| Code Quality | ESLint |
 | Deployment | Vercel |
 
-The interface uses the Inter and Syne typefaces, along with Material Symbols icons.
+### UI & Design Resources
+- [21st.dev](https://21st.dev/) – UI components and design inspiration.
+- Inter and Syne typefaces.
+- Material Symbols icons.
+
+---
 
 ## Getting Started
 
 ### Prerequisites
-- Node.js (a current LTS release is recommended)
+- Node.js (current LTS recommended)
 - npm
-- A Supabase project if you want to enable authentication
+- A Supabase project for authentication features.
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/theomkarupadhyay-7/spendwise-expense-tracker.git
 cd spendwise-expense-tracker
 ```
 
-### 2. Install dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Configure environment variables
+### 3. Configure Environment Variables
 
 Create a `.env.local` file in the project root:
 
@@ -85,26 +95,30 @@ VITE_SUPABASE_URL=your-supabase-project-url
 VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 ```
 
-You can use `.env.example` as the template. These values are required for Supabase authentication. Without them, the dashboard can still be explored, but the authentication features remain unavailable.
+You can use `.env.example` as a template. These variables are required for Supabase authentication.
 
-> Never commit your real credentials. Keep `.env.local` out of version control and only use the public/anon key intended for client-side use with appropriate Supabase security policies.
+Never commit your actual credentials to version control.
 
-### 4. Start the development server
+### 4. Run the Development Server
 
 ```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually [http://localhost:5173](http://localhost:5173)).
+Open the local URL provided by Vite, usually `http://localhost:5173`.
+
+---
 
 ## Available Scripts
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start the Vite development server |
+| `npm run dev` | Start the development server |
 | `npm run build` | Create a production build |
-| `npm run preview` | Preview the production build locally |
+| `npm run preview` | Preview the production build |
 | `npm run lint` | Run ESLint |
+
+---
 
 ## Application Routes
 
@@ -115,53 +129,58 @@ Open the local URL printed by Vite (usually [http://localhost:5173](http://local
 | `/auth` | Login and registration |
 | `/auth?mode=login` | Login |
 | `/auth?mode=register` | Create an account |
-| `/auth?mode=forgot` | Request a password reset |
+| `/auth?mode=forgot` | Request password reset |
 | `/auth?mode=recovery` | Set a new password |
 | `/text-rotate` | Text animation test page |
 
-Dashboard sections (Dashboard, Expenses, Investments, Analytics, Profile, and Settings) are navigated within the `/home` application.
+Dashboard sections are accessed within the `/home` application.
+
+---
 
 ## Project Structure
 
 ```text
 spendwise-expense-tracker/
-├── public/                 # Public static assets
+├── public/
 ├── src/
-│   ├── assets/             # Landing page and application imagery
-│   ├── components/         # Dashboard, forms, charts, and UI components
-│   │   └── ui/             # Reusable animated UI components
-│   ├── data/               # Sample and chart data
-│   ├── hooks/              # Custom React hooks
-│   ├── lib/                # Supabase client configuration
-│   ├── pages/              # Landing and authentication pages
-│   ├── App.jsx             # Dashboard shell and application state
-│   ├── App.css             # Dashboard styles
-│   ├── index.css           # Global styles
-│   └── main.jsx            # Application entry point and routes
-├── .env.example            # Environment variable template
-├── DESIGN.md               # UI design system and specifications
+│   ├── assets/
+│   ├── components/
+│   │   └── ui/
+│   ├── data/
+│   ├── hooks/
+│   ├── lib/
+│   ├── pages/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── .env.example
+├── DESIGN.md
 ├── index.html
 ├── package.json
 └── vite.config.js
 ```
 
+---
 
 ## Deployment
 
-The production app is deployed on Vercel:
+SpendWise is deployed on Vercel:
 
-[https://spendwise-expense-tracker-rouge.vercel.app/](https://spendwise-expense-tracker-rouge.vercel.app/)
+[Live Application](https://spendwise-expense-tracker-rouge.vercel.app/)
 
-To deploy your own instance, import this repository into Vercel, configure the two Supabase environment variables in the project settings, and deploy using the standard Vite build command:
+To deploy your own instance, import the repository into Vercel, configure the required Supabase environment variables, and use the standard Vite build command:
 
 ```bash
 npm run build
 ```
 
+---
+
 ## Current Status
 
-SpendWise is an actively evolving project. The core dashboard, expense-entry flow, local data handling, analytics views, investment discovery UI, responsive navigation, and Supabase authentication screens are present. Some data experiences are still local or illustrative, and planned capabilities such as cloud-synced financial records and premium payments are not implemented yet.
+SpendWise is an actively evolving project. It includes expense management, financial analytics, credit and lent tracking, investment discovery, responsive navigation, and Supabase authentication. Some financial data is currently stored locally in the browser, while certain dashboard visualizations use illustrative data. Cloud-synced financial records and premium payments are not currently implemented.
 
 ---
 
-**Built as my personal development learning project.**
+**Built as a personal development project.**
