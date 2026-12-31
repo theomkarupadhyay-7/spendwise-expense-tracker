@@ -4,13 +4,23 @@ import SpendingLineChart from './SpendingLineChart';
 
 function AnalyticsPage({
   expenses = [],
+  searchTerm = '',
+  setSearchTerm,
   isTrendCleared = false,
   isRecentCleared = false,
   onResetTrendData,
 }) {
+  const normalizedQuery = searchTerm.trim().toLowerCase();
+  const filteredExpenses = normalizedQuery
+    ? expenses.filter((expense) =>
+        (expense.description || '').toLowerCase().includes(normalizedQuery) ||
+        (expense.category || '').toLowerCase().includes(normalizedQuery)
+      )
+    : expenses;
+
   const handleExportCsv = () => {
     const headers = ['Date', 'Description', 'Category', 'Payment Method', 'Amount'];
-    const rows = expenses.map((expense) => [
+    const rows = filteredExpenses.map((expense) => [
       expense.date || '',
       expense.description || '',
       expense.category || '',
@@ -38,30 +48,42 @@ function AnalyticsPage({
           <h1 className="page-title">Analytics</h1>
           <p className="page-subtitle">Visual breakdown of your spending trends and categories.</p>
         </div>
-        <button
-          type="button"
-          className="btn-export-csv analytics-export-btn"
-          onClick={handleExportCsv}
-        >
-          <span className="material-symbols-outlined text-sm">download</span>
-          <span>Export CSV</span>
-        </button>
+        <div className="analytics-header-actions">
+          <div className="search-container">
+            <span className="material-symbols-outlined search-icon">search</span>
+            <input
+              type="text"
+              className="search-input"
+              placeholder="Search transactions..."
+              value={searchTerm}
+              onChange={(event) => setSearchTerm?.(event.target.value)}
+            />
+          </div>
+          <button
+            type="button"
+            className="btn-export-csv analytics-export-btn"
+            onClick={handleExportCsv}
+          >
+            <span className="material-symbols-outlined text-sm">download</span>
+            <span>Export CSV</span>
+          </button>
+        </div>
       </div>
 
       <div className="analytics-grid">
         <SpendingByCategory
-          expenses={expenses}
+          expenses={filteredExpenses}
           isDataCleared={isRecentCleared && isTrendCleared}
         />
         <SpendingTrend
-          expenses={expenses}
+          expenses={filteredExpenses}
           isDataCleared={isTrendCleared}
           onResetData={onResetTrendData}
         />
       </div>
 
       <SpendingLineChart
-        expenses={expenses}
+        expenses={filteredExpenses}
         isDataCleared={isTrendCleared}
       />
     </main>

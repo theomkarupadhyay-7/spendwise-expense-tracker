@@ -1,11 +1,9 @@
-import React from 'react';
-
-function MetricCard({ title, value, subtitle, trend, trendLabel, icon, iconBgClass, iconColorClass, actionLabel, onAction }) {
+function MetricCard({ title, value, subtitle, trend, trendLabel, icon, actionLabel, onAction }) {
   return (
     <div className="metric-card">
       <div className="metric-header">
         <h3 className="metric-title">{title}</h3>
-        <div className={`metric-icon-badge ${iconBgClass} ${iconColorClass}`}>
+        <div className="metric-icon-badge">
           <span className="material-symbols-outlined">{icon}</span>
         </div>
       </div>

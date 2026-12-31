@@ -79,10 +79,7 @@ function RecentExpenses({ searchTerm = '', expenses = [], isDataCleared = false,
         {filteredExpenses.length > 0 ? (
           filteredExpenses.map((expense) => (
             <div key={expense.id} className="expense-item">
-              <div
-                className="expense-icon-badge"
-                style={{ backgroundColor: expense.bgTint, color: expense.iconColor }}
-              >
+              <div className="expense-icon-badge">
                 <span className="material-symbols-outlined">{expense.icon}</span>
               </div>
 

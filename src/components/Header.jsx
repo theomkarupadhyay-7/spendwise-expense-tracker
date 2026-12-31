@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-function Header({ searchTerm, setSearchTerm, theme, onToggleTheme, onToggleMobileSidebar, user }) {
+function Header({ theme, onToggleTheme, onToggleMobileSidebar, user }) {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const notificationRef = useRef(null);
 
@@ -21,18 +21,6 @@ function Header({ searchTerm, setSearchTerm, theme, onToggleTheme, onToggleMobil
       <button className="mobile-menu-btn" onClick={onToggleMobileSidebar} aria-label="Open Menu">
         <span className="material-symbols-outlined">menu</span>
       </button>
-
-      {/* Search Input Box */}
-      <div className="search-container">
-        <span className="material-symbols-outlined search-icon">search</span>
-        <input
-          type="text"
-          className="search-input"
-          placeholder="Search transactions..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-      </div>
 
       {/* Header Actions */}
       <div className="header-actions">

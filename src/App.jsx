@@ -247,8 +247,6 @@ function App() {
       <div className="main-wrapper">
         {/* Top Navigation Bar */}
         <Header
-          searchTerm={searchTerm}
-          setSearchTerm={setSearchTerm}
           theme={theme}
           onToggleTheme={handleToggleTheme}
           onToggleMobileSidebar={() => setIsMobileSidebarOpen(true)}
@@ -265,6 +263,8 @@ function App() {
         ) : activeTab === 'analytics' ? (
           <AnalyticsPage
             expenses={expenses}
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
             isTrendCleared={isTrendCleared}
             isRecentCleared={isRecentCleared}
             onResetTrendData={handleResetTrendData}
@@ -283,7 +283,7 @@ function App() {
           {/* Header Greeting */}
           <div className="page-header">
             <div>
-              <h1 className="page-title">{getTimeGreeting()}, {displayName}</h1>
+              <h1 className="page-title dashboard-greeting-title">{getTimeGreeting()}, {displayName}</h1>
               <p className="page-subtitle">
                 Here's your financial summary for {new Date().toLocaleString('en-US', { month: 'long' } )}.
               </p>

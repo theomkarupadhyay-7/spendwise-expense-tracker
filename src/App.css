@@ -31,8 +31,13 @@
   display: flex;
   flex-direction: column;
   padding: var(--spacing-md) var(--spacing-sm);
+  font-family: 'Montserrat', var(--font-sans);
   z-index: 40;
   transition: transform 0.3s ease, background-color 0.25s ease;
+}
+
+.sidebar button {
+  font-family: inherit;
 }
 
 .sidebar-brand {
@@ -67,7 +72,7 @@
 
 .brand-title {
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 
@@ -98,7 +103,7 @@
   border: none;
   border-left: 4px solid transparent;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   text-align: left;
   transition: all 0.2s ease;
@@ -286,9 +291,8 @@
 
 /* Header Styles */
 .top-header {
-  height: 64px;
+  height: 52px;
   background-color: var(--color-bg);
-  border-bottom: 1px solid var(--color-outline-variant);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -345,6 +349,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-sm);
+  margin-left: auto;
 }
 
 .icon-btn {
@@ -444,7 +449,7 @@
 /* Dashboard Canvas Layout */
 .dashboard-canvas {
   flex: 1;
-  padding: var(--spacing-md);
+  padding: 10px var(--spacing-md) var(--spacing-md);
   max-width: 1280px;
   margin: 0 auto;
   width: 100%;
@@ -510,6 +515,14 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--color-on-surface);
+}
+
+.dashboard-greeting-title {
+  font-family: 'Poppins', var(--font-sans);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .page-subtitle {
@@ -906,6 +919,9 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-md);
+  background-color: var(--color-surface-low);
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-outline-variant);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1816,6 +1832,9 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-full);
+  background-color: var(--color-surface-low);
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-outline-variant);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1885,6 +1904,17 @@
 
 .btn-export-csv:hover {
   background-color: var(--color-surface-low);
+}
+
+.analytics-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.analytics-header-actions .search-container {
+  width: 260px;
 }
 
 .analytics-export-btn {
@@ -2452,18 +2482,19 @@
 }
 
 :root:not([data-theme='dark']) .nav-link {
-  color: #475569;
+  color: #1e293b;
 }
 
 :root:not([data-theme='dark']) .nav-link:hover {
   color: #0f172a;
-  background-color: rgba(15, 23, 42, 0.06);
+  background-color: rgba(15, 23, 42, 0.08);
 }
 
 :root:not([data-theme='dark']) .nav-link.active {
-  background-color: #c5d3f8;
-  color: #002d9c;
-  border-left-color: var(--color-primary-container);
+  background-color: #b4c6f7;
+  color: #00227a;
+  border-left-color: #0044d6;
+  font-weight: 700;
 }
 
 :root:not([data-theme='dark']) .premium-card {
@@ -2497,7 +2528,7 @@
 }
 
 :root:not([data-theme='dark']) .user-plan {
-  color: #475569;
+  color: #334155;
 }
 
 :root:not([data-theme='dark']) .user-avatar-fallback {

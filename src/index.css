@@ -11,8 +11,8 @@
   --color-on-primary-fixed-variant: #0038B6;
 
   /* Surface & Background Colors */
-  --color-bg: #ECEFF4;
-  --color-sidebar-bg: #E3E8F0;
+  --color-bg: #E8EDF4;
+  --color-sidebar-bg: #DCE3EF;
   --color-surface-lowest: #FFFFFF;
   --color-surface-low: #F2F4F6;
   --color-surface: #ECEEF0;
@@ -23,10 +23,10 @@
   --color-inverse-on-surface: #EFF1F3;
 
   /* Typography & Line Colors */
-  --color-on-surface: #191C1E;
-  --color-on-surface-variant: #434656;
-  --color-outline: #737688;
-  --color-outline-variant: #C3C5D9;
+  --color-on-surface: #0F172A;
+  --color-on-surface-variant: #334155;
+  --color-outline: #64748B;
+  --color-outline-variant: #CBD5E1;
 
   /* Secondary & Tertiary Colors */
   --color-secondary: #565E74;
