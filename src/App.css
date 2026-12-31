@@ -861,6 +861,73 @@
 .company-action { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; color: #c9651c; font-size: 12px; font-weight: 700; }
 .company-action .material-symbols-outlined { font-size: 16px; }
 
+:root:not([data-theme='dark']) .investment-eyebrow {
+  color: #1e293b;
+}
+
+:root:not([data-theme='dark']) .investment-title span {
+  color: #c2570c;
+}
+
+:root:not([data-theme='dark']) .balance-summary {
+  background-color: #d6e2fb;
+  border-color: #9cb6eb;
+}
+
+:root:not([data-theme='dark']) .spending-summary {
+  background-color: #ffe4c8;
+  border-color: #ebb884;
+}
+
+:root:not([data-theme='dark']) .investment-summary-icon {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+:root:not([data-theme='dark']) .investment-summary-label,
+:root:not([data-theme='dark']) .investment-summary-note,
+:root:not([data-theme='dark']) .investment-section-heading p,
+:root:not([data-theme='dark']) .investment-option p,
+:root:not([data-theme='dark']) .company-table-head,
+:root:not([data-theme='dark']) .company-name-cell small,
+:root:not([data-theme='dark']) .company-type,
+:root:not([data-theme='dark']) .company-market-status {
+  color: #1e293b;
+}
+
+:root:not([data-theme='dark']) .investment-section {
+  border-color: #b8c4d8;
+}
+
+:root:not([data-theme='dark']) .investment-section-heading,
+:root:not([data-theme='dark']) .company-table-row {
+  border-color: #cbd5e1;
+}
+
+:root:not([data-theme='dark']) .investment-option {
+  background-color: #dce3ef;
+  border-color: #b8c4d8;
+}
+
+:root:not([data-theme='dark']) .investment-option-icon {
+  background-color: #ffdcb8;
+  color: #9a3412;
+}
+
+:root:not([data-theme='dark']) .invest-button,
+:root:not([data-theme='dark']) .company-action {
+  color: #9a3412;
+  border-color: #c2570c;
+}
+
+:root:not([data-theme='dark']) .invest-button:hover {
+  background-color: #c2570c;
+  color: #ffffff;
+}
+
+:root:not([data-theme='dark']) .company-table-row:hover {
+  background-color: #e8edf4;
+}
+
 @media (max-width: 760px) {
   .month-expenses-layout {
     grid-template-columns: 1fr;
@@ -1188,7 +1255,7 @@
 .bar-fill {
   width: 60%;
   max-width: 48px;
-  background-color: var(--color-primary-fixed-dim);
+  background-color: rgba(128, 170, 211, 0.55);
   border-top-left-radius: var(--radius-sm);
   border-top-right-radius: var(--radius-sm);
   position: relative;
@@ -1196,7 +1263,7 @@
 }
 
 .bar-fill.bar-active {
-  background-color: var(--color-primary-container);
+  background-color: #80aad3;
 }
 
 .bar-tooltip {

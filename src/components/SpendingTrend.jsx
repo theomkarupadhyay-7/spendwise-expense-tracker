@@ -43,6 +43,7 @@ function SpendingTrend({ expenses = [], isDataCleared = false, onResetData }) {
       heightPercent: isDataCleared ? 0 : item.heightPercent,
       isActive: isDataCleared ? false : item.isActive,
       month: monthDate.toLocaleString('en-US', { month: 'short' }),
+      barColor: monthDate.getMonth() % 2 === 1 ? '#80aad3' : '#97babc',
       isCurrentMonth: false,
     };
   });
@@ -53,6 +54,7 @@ function SpendingTrend({ expenses = [], isDataCleared = false, onResetData }) {
       month: currentMonthShort,
       heightPercent: currentMonthHeight,
       isActive: currentMonthSpending > 0,
+      barColor: currentMonth % 2 === 1 ? '#80aad3' : '#97babc',
       isCurrentMonth: true,
     },
   ];
@@ -97,7 +99,11 @@ function SpendingTrend({ expenses = [], isDataCleared = false, onResetData }) {
               <div className="bar-wrapper">
                 <div
                   className={`bar-fill ${item.isActive ? 'bar-active' : ''}`}
-                  style={{ height: `${item.heightPercent}%` }}
+                  style={{
+                    height: `${item.heightPercent}%`,
+                    backgroundColor: item.barColor,
+                    opacity: item.isActive ? 1 : 0.65,
+                  }}
                 >
                   {item.isActive && (
                     <div className="bar-tooltip">

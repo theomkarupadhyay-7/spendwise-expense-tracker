@@ -120,7 +120,7 @@ function SpendingLineChart({ expenses = [], isDataCleared = false }) {
     <div className="chart-card analytics-line-card">
       <div className="card-header">
         <h3 className="card-title">Spending Trajectory</h3>
-        <span className="line-chart-caption">Last 8 months · Chart.js</span>
+        <span className="line-chart-caption">Last 8 months</span>
       </div>
 
       <div className="line-chart-body chartjs-line-wrapper">

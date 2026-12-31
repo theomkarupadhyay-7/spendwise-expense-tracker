@@ -144,4 +144,4 @@ function SettingsPage({ theme, onToggleTheme, onOpenPremiumModal }) {
 export default SettingsPage;
 //  future upadtes sidebar minimization
 // emi opt 
-// chart js
+// chart js -- done dec 31

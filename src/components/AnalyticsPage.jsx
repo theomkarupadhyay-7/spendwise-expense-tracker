@@ -65,7 +65,7 @@ function AnalyticsPage({
             onClick={handleExportCsv}
           >
             <span className="material-symbols-outlined text-sm">download</span>
-            <span>Export CSV</span>
+            <span>Download PDF</span>
           </button>
         </div>
       </div>
