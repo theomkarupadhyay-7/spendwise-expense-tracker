@@ -123,7 +123,7 @@ function SettingsPage({ theme, onToggleTheme, onOpenPremiumModal }) {
       </div>
 
       <footer className="settings-footer">
-        &copy; SpendWise Project 2026.
+        &copy; SpendWise {new Date().getFullYear()} All Rights Reserved
         <br /> Pune, India.
          <br /> 
          <br />
