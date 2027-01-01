@@ -31,10 +31,12 @@ function Sidebar({ activeTab, setActiveTab, isOpenMobile, onCloseMobile, user })
             }}
             aria-label="Go to Dashboard"
           >
-            <span className="material-symbols-outlined icon-fill brand-icon">
-              account_balance_wallet
-            </span>
-            <span className="brand-title">SpendWise</span>
+            <img
+              src="/spendwise_icon_mark_dark.jpeg"
+              alt=""
+              className="sidebar-logo-mark"
+            />
+            <span className="brand-title">spendwise</span>
           </button>
           {/* Mobile close button */}
           <button className="mobile-close-btn" onClick={onCloseMobile} aria-label="Close sidebar">

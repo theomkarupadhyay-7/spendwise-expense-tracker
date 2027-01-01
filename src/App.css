@@ -65,6 +65,16 @@
   opacity: 0.85;
 }
 
+.sidebar-logo-mark {
+  display: block;
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  filter: contrast(1.45) brightness(1.05);
+  mix-blend-mode: screen;
+  flex-shrink: 0;
+}
+
 .brand-icon {
   font-size: 24px;
   color: var(--color-primary-fixed);
@@ -2556,6 +2566,11 @@
 
 :root:not([data-theme='dark']) .brand-title {
   color: #0f172a;
+}
+
+:root:not([data-theme='dark']) .sidebar-logo-mark {
+  filter: contrast(1.45) invert(1);
+  mix-blend-mode: multiply;
 }
 
 :root:not([data-theme='dark']) .mobile-close-btn {
