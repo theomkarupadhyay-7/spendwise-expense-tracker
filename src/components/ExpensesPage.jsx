@@ -1,5 +1,3 @@
-import React from 'react';
-
 const categoryColors = [
   'var(--color-primary-container)',
   'var(--color-primary-fixed-dim)',
@@ -17,7 +15,7 @@ const formatAmount = (amount) => `₹${amount.toLocaleString('en-IN', {
   maximumFractionDigits: 2,
 })}`;
 
-function ExpensesPage({ expenses = [], onOpenAddModal }) {
+function ExpensesPage({ expenses = [], searchTerm = '', setSearchTerm, onOpenAddModal }) {
   const now = new Date();
   const currentMonthDate = new Date(now.getFullYear(), now.getMonth(), 1);
   const previousMonthDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
@@ -30,7 +28,15 @@ function ExpensesPage({ expenses = [], onOpenAddModal }) {
   const previousMonthLabel = previousMonthDate.toLocaleString('en-US', { month: 'long', year: 'numeric' });
   const previousMonthName = previousMonthDate.toLocaleString('en-US', { month: 'long' });
 
-  const getMonthExpenses = (monthKey) => expenses.filter((expense) => (
+  const normalizedQuery = searchTerm.trim().toLowerCase();
+  const matchingExpenses = normalizedQuery
+    ? expenses.filter((expense) => (
+        (expense.description || '').toLowerCase().includes(normalizedQuery) ||
+        (expense.category || '').toLowerCase().includes(normalizedQuery)
+      ))
+    : expenses;
+
+  const getMonthExpenses = (monthKey) => matchingExpenses.filter((expense) => (
     getMonthKey(expense.date || '') === monthKey
   ));
 
@@ -73,10 +79,22 @@ function ExpensesPage({ expenses = [], onOpenAddModal }) {
           <h1 className="page-title">Your Expenses</h1>
           <p className="page-subtitle">Review your spending month by month.</p>
         </div>
-        <button className="btn-add-expense page-add-expense" onClick={onOpenAddModal}>
-          <span className="material-symbols-outlined">add</span>
-          <span>Add Expense</span>
-        </button>
+        <div className="analytics-header-actions">
+          <div className="search-container">
+            <span className="material-symbols-outlined search-icon">search</span>
+            <input
+              type="text"
+              className="search-input"
+              placeholder="Search transactions..."
+              value={searchTerm}
+              onChange={(event) => setSearchTerm?.(event.target.value)}
+            />
+          </div>
+          <button className="btn-add-expense page-add-expense" onClick={onOpenAddModal}>
+            <span className="material-symbols-outlined">add</span>
+            <span>Add Expense</span>
+          </button>
+        </div>
       </div>
 
       <section className="expense-month-section expense-month-current">

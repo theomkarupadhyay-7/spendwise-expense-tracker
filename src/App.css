@@ -512,7 +512,7 @@
 
 .page-title {
   font-size: 32px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--color-on-surface);
 }
@@ -520,7 +520,7 @@
 .dashboard-greeting-title {
   font-family: 'Poppins', var(--font-sans);
   font-size: 34px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
@@ -562,7 +562,7 @@
 .month-title {
   color: var(--color-on-surface);
   font-size: 22px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .month-count,
@@ -688,7 +688,7 @@
 .settings-section-title {
   color: var(--color-on-surface);
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .settings-section-subtitle,
@@ -818,7 +818,7 @@
 /* Investment Page */
 .investment-page { align-items: stretch; }
 .investment-eyebrow { color: var(--color-tertiary); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.investment-title { color: var(--color-on-surface); font-size: 36px; font-weight: 700; line-height: 1.15; }
+.investment-title { color: var(--color-on-surface); font-size: 36px; font-weight: 800; line-height: 1.15; }
 .investment-title span { color: #ed8b36; }
 .investment-summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing-md); }
 .investment-summary-card { display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-md); border: 1px solid var(--color-outline-variant); border-radius: var(--radius-xl); box-shadow: var(--shadow-level1); }
@@ -833,7 +833,7 @@
 .investment-summary-card strong { color: var(--color-on-surface); font-size: 24px; }
 .investment-section { overflow: hidden; background-color: var(--color-surface-lowest); border: 1px solid var(--color-outline-variant); border-radius: var(--radius-xl); box-shadow: var(--shadow-level1); }
 .investment-section-heading { display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); border-bottom: 1px solid var(--color-outline-variant); }
-.investment-section-heading h2 { color: var(--color-on-surface); font-size: 20px; }
+.investment-section-heading h2 { color: var(--color-on-surface); font-size: 20px; font-weight: 700; }
 .investment-section-heading p { margin-top: 3px; color: var(--color-on-surface-variant); font-size: 13px; }
 .section-heading-mark { color: #ed8b36; }
 .investment-options-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-sm); padding: var(--spacing-md); }
@@ -842,7 +842,7 @@
 .investment-option-icon { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-md); background-color: #fff1e3; color: #d56b20; }
 :root[data-theme='dark'] .investment-option-icon { background-color: #493525; }
 .investment-option-copy { flex: 1; }
-.investment-option h3 { color: var(--color-on-surface); font-size: 15px; }
+.investment-option h3 { color: var(--color-on-surface); font-size: 15px; font-weight: 700; }
 .investment-option p { margin-top: 4px; color: var(--color-on-surface-variant); font-size: 12px; line-height: 1.4; }
 .invest-button { align-self: flex-start; padding: 7px 12px; border: 1px solid #ed8b36; border-radius: var(--radius-sm); background-color: transparent; color: #c9651c; font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer; }
 .invest-button:hover { background-color: #ed8b36; color: #ffffff; }
@@ -978,7 +978,7 @@
 
 .metric-title {
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-on-surface-variant);
 }
 
@@ -1140,7 +1140,7 @@
 
 .card-title {
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-on-surface);
 }
 
@@ -2057,7 +2057,7 @@
 
 .modal-title {
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-on-surface);
 }
 

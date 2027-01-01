@@ -64,7 +64,7 @@ function InvestmentPage({ balance, spending, onOpenBalanceModal }) {
         <div className="investment-section-heading">
           <div>
             <h2>Investment options</h2>
-            <p>Choose a path that matches your goals.</p>
+            <p>Learn about the path that matches your goals.</p>
           </div>
           <span className="material-symbols-outlined section-heading-mark"></span>
         </div>
@@ -86,7 +86,7 @@ function InvestmentPage({ balance, spending, onOpenBalanceModal }) {
                   rel="noopener noreferrer"
                   onClick={() => setSelectedOption(option.name)}
                 >
-                  {selectedOption === option.name ? 'Selected' : 'Invest'}
+                  {selectedOption === option.name ? 'Read' : 'Read'}
                 </a>
               ) : (
                 <button
@@ -94,7 +94,7 @@ function InvestmentPage({ balance, spending, onOpenBalanceModal }) {
                   type="button"
                   onClick={() => setSelectedOption(option.name)}
                 >
-                  {selectedOption === option.name ? 'Selected' : 'Invest'}
+                  {selectedOption === option.name ? 'Read' : 'Read'}
                 </button>
               )}
             </div>

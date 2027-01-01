@@ -254,7 +254,14 @@ function App() {
         />
 
         {/* Dashboard Main Canvas */}
-        {activeTab === 'expenses' ? <ExpensesPage expenses={expenses} onOpenAddModal={() => setIsAddModalOpen(true)} /> : activeTab === 'investments' ? (
+        {activeTab === 'expenses' ? (
+          <ExpensesPage
+            expenses={expenses}
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
+            onOpenAddModal={() => setIsAddModalOpen(true)}
+          />
+        ) : activeTab === 'investments' ? (
           <InvestmentPage
             balance={currentBalance}
             spending={totalSpent}
@@ -263,8 +270,6 @@ function App() {
         ) : activeTab === 'analytics' ? (
           <AnalyticsPage
             expenses={expenses}
-            searchTerm={searchTerm}
-            setSearchTerm={setSearchTerm}
             isTrendCleared={isTrendCleared}
             isRecentCleared={isRecentCleared}
             onResetTrendData={handleResetTrendData}
